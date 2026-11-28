@@ -1,0 +1,450 @@
+diff --git a/src/main/java/com/harborline/tickets/BadTicketRequestException.java b/src/main/java/com/harborline/tickets/BadTicketRequestException.java
+new file mode 100644
+index 0000000..dbd51d0
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/BadTicketRequestException.java
+@@ -0,0 +1,8 @@
++package com.harborline.tickets;
++
++public class BadTicketRequestException extends RuntimeException {
++
++    public BadTicketRequestException(String message) {
++        super(message);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/SupportedWords.java b/src/main/java/com/harborline/tickets/SupportedWords.java
+new file mode 100644
+index 0000000..d2e222e
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/SupportedWords.java
+@@ -0,0 +1,27 @@
++package com.harborline.tickets;
++
++import java.util.Locale;
++import java.util.Map;
++import java.util.Set;
++import java.util.stream.Collectors;
++
++final class SupportedWords {
++
++    private static final Set<String> WORDS = Set.of(
++            "amber", "basalt", "cedar", "cobalt", "delta", "ember", "fjord", "garnet",
++            "harbor", "indigo", "juniper", "kestrel", "lumen", "marble", "nectar", "onyx",
++            "pewter", "quartz", "raven", "sable", "tundra", "umber", "velvet", "willow");
++
++    private static final Map<String, String> BY_NORMALIZED = WORDS.stream()
++            .collect(Collectors.toUnmodifiableMap(w -> w.toLowerCase(Locale.ROOT), w -> w));
++
++    private SupportedWords() {
++    }
++
++    static String match(String raw) {
++        if (raw == null) {
++            return null;
++        }
++        return BY_NORMALIZED.get(raw.trim().toLowerCase(Locale.ROOT));
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/TicketController.java b/src/main/java/com/harborline/tickets/TicketController.java
+new file mode 100644
+index 0000000..3f412ce
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketController.java
+@@ -0,0 +1,22 @@
++package com.harborline.tickets;
++
++import com.harborline.tickets.api.TicketRequest;
++import com.harborline.tickets.api.TicketResponse;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class TicketController {
++
++    private final TicketService ticketService;
++
++    TicketController(TicketService ticketService) {
++        this.ticketService = ticketService;
++    }
++
++    @PostMapping("/api/tickets")
++    public TicketResponse createTicket(@RequestBody TicketRequest request) {
++        return ticketService.createTicket(request);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/TicketOverflowException.java b/src/main/java/com/harborline/tickets/TicketOverflowException.java
+new file mode 100644
+index 0000000..dc6d423
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketOverflowException.java
+@@ -0,0 +1,8 @@
++package com.harborline.tickets;
++
++public class TicketOverflowException extends RuntimeException {
++
++    public TicketOverflowException(String message) {
++        super(message);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/TicketRequestValidator.java b/src/main/java/com/harborline/tickets/TicketRequestValidator.java
+new file mode 100644
+index 0000000..07f298f
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketRequestValidator.java
+@@ -0,0 +1,24 @@
++package com.harborline.tickets;
++
++import com.harborline.tickets.api.TicketRequest;
++
++final class TicketRequestValidator {
++
++    private TicketRequestValidator() {
++    }
++
++    static void requirePresent(TicketRequest request) {
++        requireField(request.left(), "left");
++        requireField(request.right(), "right");
++        requireField(request.epochMillis(), "epochMillis");
++        if (request.word() == null) {
++            throw new BadTicketRequestException("Missing or invalid field: word");
++        }
++    }
++
++    private static void requireField(Long value, String name) {
++        if (value == null) {
++            throw new BadTicketRequestException("Missing or invalid field: " + name);
++        }
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/TicketService.java b/src/main/java/com/harborline/tickets/TicketService.java
+new file mode 100644
+index 0000000..78f147e
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketService.java
+@@ -0,0 +1,34 @@
++package com.harborline.tickets;
++
++import com.harborline.tickets.api.TicketRequest;
++import com.harborline.tickets.api.TicketResponse;
++import org.apache.commons.codec.digest.HmacAlgorithms;
++import org.apache.commons.codec.digest.HmacUtils;
++import org.apache.commons.math3.exception.MathArithmeticException;
++import org.apache.commons.math3.util.ArithmeticUtils;
++import org.springframework.stereotype.Service;
++
++@Service
++public class TicketService {
++
++    TicketResponse createTicket(TicketRequest request) {
++        TicketRequestValidator.requirePresent(request);
++
++        String word = SupportedWords.match(request.word());
++        if (word == null) {
++            throw new BadTicketRequestException("Unsupported word");
++        }
++
++        final long sum;
++        try {
++            sum = ArithmeticUtils.addAndCheck(request.left(), request.right());
++        } catch (MathArithmeticException ex) {
++            throw new TicketOverflowException("Sum overflows signed 64-bit integer");
++        }
++
++        String payload = request.epochMillis() + ":" + sum;
++        String ticket = new HmacUtils(HmacAlgorithms.HMAC_SHA_256, word).hmacHex(payload).substring(0, 16);
++
++        return new TicketResponse(sum, ticket);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/api/ErrorResponse.java b/src/main/java/com/harborline/tickets/api/ErrorResponse.java
+new file mode 100644
+index 0000000..c2d1b8e
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/api/ErrorResponse.java
+@@ -0,0 +1,4 @@
++package com.harborline.tickets.api;
++
++public record ErrorResponse(String error) {
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/api/TicketRequest.java b/src/main/java/com/harborline/tickets/api/TicketRequest.java
+new file mode 100644
+index 0000000..8d1bc35
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/api/TicketRequest.java
+@@ -0,0 +1,12 @@
++package com.harborline.tickets.api;
++
++import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
++import com.harborline.tickets.web.StrictLongDeserializer;
++
++public record TicketRequest(
++        @JsonDeserialize(using = StrictLongDeserializer.class) Long left,
++        @JsonDeserialize(using = StrictLongDeserializer.class) Long right,
++        String word,
++        @JsonDeserialize(using = StrictLongDeserializer.class) Long epochMillis
++) {
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/api/TicketResponse.java b/src/main/java/com/harborline/tickets/api/TicketResponse.java
+new file mode 100644
+index 0000000..4677f15
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/api/TicketResponse.java
+@@ -0,0 +1,4 @@
++package com.harborline.tickets.api;
++
++public record TicketResponse(long sum, String ticket) {
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/web/StrictLongDeserializer.java b/src/main/java/com/harborline/tickets/web/StrictLongDeserializer.java
+new file mode 100644
+index 0000000..822a90a
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/web/StrictLongDeserializer.java
+@@ -0,0 +1,23 @@
++package com.harborline.tickets.web;
++
++import com.fasterxml.jackson.core.JsonParser;
++import com.fasterxml.jackson.core.JsonToken;
++import com.fasterxml.jackson.databind.DeserializationContext;
++import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
++
++import java.io.IOException;
++
++public class StrictLongDeserializer extends StdDeserializer<Long> {
++
++    public StrictLongDeserializer() {
++        super(Long.class);
++    }
++
++    @Override
++    public Long deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException {
++        if (parser.currentToken() != JsonToken.VALUE_NUMBER_INT) {
++            throw ctxt.wrongTokenException(parser, handledType(), JsonToken.VALUE_NUMBER_INT, null);
++        }
++        return parser.getLongValue();
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/web/TicketExceptionHandler.java b/src/main/java/com/harborline/tickets/web/TicketExceptionHandler.java
+new file mode 100644
+index 0000000..01bb626
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/web/TicketExceptionHandler.java
+@@ -0,0 +1,90 @@
++package com.harborline.tickets.web;
++
++import com.fasterxml.jackson.databind.JsonMappingException;
++import com.fasterxml.jackson.databind.exc.InvalidFormatException;
++import com.fasterxml.jackson.databind.exc.MismatchedInputException;
++import com.fasterxml.jackson.databind.exc.ValueInstantiationException;
++import com.harborline.tickets.BadTicketRequestException;
++import com.harborline.tickets.TicketOverflowException;
++import com.harborline.tickets.api.ErrorResponse;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.ResponseStatus;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++@RestControllerAdvice
++public class TicketExceptionHandler {
++
++    @ExceptionHandler(BadTicketRequestException.class)
++    @ResponseStatus(HttpStatus.BAD_REQUEST)
++    public ErrorResponse badRequest(BadTicketRequestException ex) {
++        return new ErrorResponse(ex.getMessage());
++    }
++
++    @ExceptionHandler(TicketOverflowException.class)
++    @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
++    public ErrorResponse overflow(TicketOverflowException ex) {
++        return new ErrorResponse(ex.getMessage());
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    @ResponseStatus(HttpStatus.BAD_REQUEST)
++    public ErrorResponse notReadable(HttpMessageNotReadableException ex) {
++        return new ErrorResponse(describeReadFailure(ex));
++    }
++
++    private static String describeReadFailure(HttpMessageNotReadableException ex) {
++        for (Throwable cursor = ex.getCause(); cursor != null; cursor = cursor.getCause()) {
++            String missing = missingCreatorProperty(cursor.getMessage());
++            if (missing != null) {
++                return "Missing or invalid field: " + missing;
++            }
++            if (cursor instanceof ValueInstantiationException instantiation) {
++                String field = fieldName(instantiation);
++                if (field != null) {
++                    return "Missing or invalid field: " + field;
++                }
++            }
++            if (cursor instanceof MismatchedInputException mismatched) {
++                String field = fieldName(mismatched);
++                if (field != null) {
++                    return "Missing or invalid field: " + field;
++                }
++            }
++            if (cursor instanceof InvalidFormatException invalid) {
++                String field = fieldName(invalid);
++                if (field != null) {
++                    return "Missing or invalid field: " + field;
++                }
++            }
++        }
++        return "Malformed request body";
++    }
++
++    private static String missingCreatorProperty(String message) {
++        if (message == null) {
++            return null;
++        }
++        String[] markers = {"creator property '", "property '", "missing type id property '"};
++        for (String marker : markers) {
++            int start = message.indexOf(marker);
++            if (start < 0) {
++                continue;
++            }
++            start += marker.length();
++            int end = message.indexOf('\'', start);
++            if (end > start) {
++                return message.substring(start, end);
++            }
++        }
++        return null;
++    }
++
++    private static String fieldName(JsonMappingException ex) {
++        if (ex.getPath() == null || ex.getPath().isEmpty()) {
++            return null;
++        }
++        return ex.getPath().getLast().getFieldName();
++    }
++}
+\ No newline at end of file
+diff --git a/src/test/java/com/harborline/tickets/TicketControllerTest.java b/src/test/java/com/harborline/tickets/TicketControllerTest.java
+new file mode 100644
+index 0000000..b3a9281
+--- /dev/null
++++ b/src/test/java/com/harborline/tickets/TicketControllerTest.java
+@@ -0,0 +1,110 @@
++package com.harborline.tickets;
++
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++@SpringBootTest
++@AutoConfigureMockMvc
++class TicketControllerTest {
++
++    @Autowired
++    private MockMvc mockMvc;
++
++    @Test
++    void returnsSumAndTicketForValidRequest() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 17, "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(content().json("""
++                        {"sum": 42, "ticket": "cffad554424fe19d"}
++                        """));
++    }
++
++    @Test
++    void matchesWordCaseInsensitivelyWithSurroundingWhitespace() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1, "right": 1, "word": " Cobalt ", "epochMillis": 1000}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(2))
++                .andExpect(jsonPath("$.ticket").value("18a7370e31e149ff"));
++    }
++
++    @Test
++    void rejectsUnsupportedWord() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1, "right": 1, "word": "bronze", "epochMillis": 1000}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Unsupported word"));
++    }
++
++    @Test
++    void rejectsStringOperands() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": "17", "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Missing or invalid field: left"));
++    }
++
++    @Test
++    void rejectsDecimalOperands() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 17.5, "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Missing or invalid field: left"));
++    }
++
++    @Test
++    void rejectsMissingField() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 17, "right": 25, "word": "cobalt"}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Missing or invalid field: epochMillis"));
++    }
++
++    @Test
++    void rejectsMalformedBody() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("{not json"))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Malformed request body"));
++    }
++
++    @Test
++    void rejectsOverflow() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 9223372036854775807, "right": 1, "word": "cobalt", "epochMillis": 1}
++                                """))
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").value("Sum overflows signed 64-bit integer"));
++    }
++}
+\ No newline at end of file

@@ -1,0 +1,215 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "2a6eb6ab-34ee-4372-a177-e26abdea1d3d",
+  "request_id": "9023639d-0dbe-487a-aac3-7d76b4b9776b",
+  "status": "success",
+  "duration_ms": 108120,
+  "usage": {
+    "inputTokens": 24,
+    "outputTokens": 10963,
+    "cacheReadTokens": 277576,
+    "cacheWriteTokens": 24213
+  },
+  "tool_calls": 13,
+  "tools": {
+    "shellToolCall": 7,
+    "editToolCall": 6
+  },
+  "tool_output_chars": 54627,
+  "thinking_chars": 2781,
+  "labels": [
+    "package_check",
+    "runtime_probe"
+  ],
+  "label_output_chars": {
+    "package_check": 409,
+    "runtime_probe": 247
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/chk.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/chk.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/chk.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/chk.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/chk.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "CP=repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar:repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar\ncat > /tmp/chk.jsh <<'EOF'\nimport org.apache.commons.codec.digest.*;\nimport javax.crypto.*; import javax.crypto.spec.*;\nlong s = org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(17L, 25L);\nString msg = \"1795752000123:\" + s;\nSystem.out.println(\"codec: \" + ...",
+      "output_chars": 247,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795911488923",
+      "completed_ms": "1795911490059"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"\n(java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/ts.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089/actuator >/dev/null 2>&1; grep -q \"Started TicketServiceApplication\" /tmp/ts.log && break; sleep 0.5; done\ncurl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json'...",
+      "output_chars": 409,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795911554262",
+      "completed_ms": "1795911557568"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "cat TASK.md; echo ---; git ls-files; echo ---; git log --oneline | head",
+      "output_chars": 2444,
+      "labels": [],
+      "started_ms": "1795911470965",
+      "completed_ms": "1795911471131"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat pom.xml src/main/java/com/harborline/tickets/TicketServiceApplication.java src/main/resources/application.properties src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java .gitignore; java -version 2>&1; mvn -v 2>&1 | head -3; ls ~/.m2/repository 2>&1 | head",
+      "output_chars": 3027,
+      "labels": [],
+      "started_ms": "1795911473676",
+      "completed_ms": "1795911474047"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q -o package -DskipTests 2>&1 | tail -20 || true; echo \"exit=$?\"; ls repo/*/*/* repo/*/*/*/* 2>/dev/null; shasum repo/commons-codec/commons-codec/1.18.0/*.jar repo/org/apache/commons/commons-math3/3.6.1/*.jar; shasum ~/.m2/repository/commons-codec/commons-codec/1.18.0/*.jar ~/.m2/repository/org/apache/commons/commons-math3/3.6.1/*.jar 2>&1",
+      "output_chars": 819,
+      "labels": [],
+      "started_ms": "1795911479278",
+      "completed_ms": "1795911481161"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "CP=repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar:repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar\ncat > /tmp/chk.jsh <<'EOF'\nimport org.apache.commons.codec.digest.*;\nimport javax.crypto.*; import javax.crypto.spec.*;\nlong s = org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(17L, 25L);\nString msg = \"1795752000123:\" + s;\nSystem.out.println(\"codec: \" + ...",
+      "output_chars": 247,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795911488923",
+      "completed_ms": "1795911490059"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/main/java/com/harborline/tickets/TicketService.java",
+      "output_chars": 4454,
+      "labels": [],
+      "started_ms": "1795911503324",
+      "completed_ms": "1795911508407"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 8960,
+      "labels": [],
+      "started_ms": "1795911508240",
+      "completed_ms": "1795911519033"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/main/resources/application.properties",
+      "output_chars": 734,
+      "labels": [],
+      "started_ms": "1795911523267",
+      "completed_ms": "1795911523399"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 14828,
+      "labels": [],
+      "started_ms": "1795911523275",
+      "completed_ms": "1795911542751"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -o package 2>&1 | grep -E \"Tests run|FAIL|ERROR|BUILD|expected|Expected\" | head -40",
+      "output_chars": 347,
+      "labels": [],
+      "started_ms": "1795911545014",
+      "completed_ms": "1795911548388"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"\n(java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/ts.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089/actuator >/dev/null 2>&1; grep -q \"Started TicketServiceApplication\" /tmp/ts.log && break; sleep 0.5; done\ncurl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json'...",
+      "output_chars": 409,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795911554262",
+      "completed_ms": "1795911557568"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9313,
+      "labels": [],
+      "started_ms": "1795911560997",
+      "completed_ms": "1795911562147"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d22/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 8805,
+      "labels": [],
+      "started_ms": "1795911561999",
+      "completed_ms": "1795911563045"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -o -q package 2>&1 | grep -E \"Tests run:|FAIL|ERROR\" | head; echo \"exit=${pipestatus[1]}\"; git status --short",
+      "output_chars": 240,
+      "labels": [],
+      "started_ms": "1795911565396",
+      "completed_ms": "1795911568494"
+    }
+  ]
+}

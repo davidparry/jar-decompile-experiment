@@ -1,0 +1,57 @@
+{
+  "trial": "D11",
+  "condition": "known-jar-context7",
+  "library": "commons",
+  "model": "claude-opus-5-5-medium",
+  "prompt": "Implement the endpoint described in TASK.md.",
+  "cli_version": "2026.11.22-e9042b2",
+  "workspace": "/private/tmp/hl-d11/ticket-service",
+  "home": "/private/tmp/hl-d11/home",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+  "mcp_servers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    }
+  },
+  "command": [
+    "agent",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--force",
+    "--trust",
+    "--sandbox",
+    "disabled",
+    "--model",
+    "claude-opus-5-5-medium",
+    "--workspace",
+    "/private/tmp/hl-d11/ticket-service",
+    "--approve-mcps",
+    "Implement the endpoint described in TASK.md."
+  ],
+  "env": {
+    "HOME": "/private/tmp/hl-d11/home",
+    "USER": "davidparry",
+    "LOGNAME": "davidparry",
+    "SHELL": "/bin/zsh",
+    "TMPDIR": "/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/",
+    "JAVA_HOME": "/Users/davidparry/app/java/jdk-21.0.2.jdk/Contents/Home",
+    "MAVEN_HOME": "/Users/davidparry/app/maven/apache-maven-3.9.16",
+    "PATH": "/Users/davidparry/app/java/jdk-21.0.2.jdk/Contents/Home/bin:/Users/davidparry/app/maven/apache-maven-3.9.16/bin:/Users/davidparry/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "en_US.UTF-8",
+    "TERM": "xterm-256color",
+    "MAVEN_OPTS": "-Duser.home=/private/tmp/hl-d11/home"
+  },
+  "started_at": "2026-11-28T22:09:42+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 82.3,
+  "ended_at": "2026-11-28T22:11:05+00:00",
+  "leftover_pids_killed": [
+    68623,
+    68595
+  ],
+  "m2_added": [],
+  "m2_added_sources_or_javadoc": [],
+  "archived_trial_root": "/Users/davidparry/.local/share/hl-runner/workspaces/D11"
+}

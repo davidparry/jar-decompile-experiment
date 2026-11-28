@@ -1,0 +1,24 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-27T16:53:23.515-06:00  INFO 70065 --- [ticket-service] [           main] c.h.tickets.TicketServiceApplication     : Starting TicketServiceApplication v0.0.1-SNAPSHOT using Java 21.0.2 with PID 70065 (/private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpck0d3sns/build/target/ticket-service-0.0.1-SNAPSHOT.jar started by davidparry in /Users/davidparry/code/github/jar-decompile-experiment)
+2026-11-27T16:53:23.518-06:00  INFO 70065 --- [ticket-service] [           main] c.h.tickets.TicketServiceApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T16:53:24.125-06:00  INFO 70065 --- [ticket-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 64976 (http)
+2026-11-27T16:53:24.135-06:00  INFO 70065 --- [ticket-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T16:53:24.135-06:00  INFO 70065 --- [ticket-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-27T16:53:24.148-06:00  INFO 70065 --- [ticket-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-27T16:53:24.148-06:00  INFO 70065 --- [ticket-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 588 ms
+2026-11-27T16:53:24.366-06:00  INFO 70065 --- [ticket-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 64976 (http) with context path '/'
+2026-11-27T16:53:24.386-06:00  INFO 70065 --- [ticket-service] [           main] c.h.tickets.TicketServiceApplication     : Started TicketServiceApplication in 1.199 seconds (process running for 1.511)
+2026-11-27T16:53:24.705-06:00  INFO 70065 --- [ticket-service] [io-64976-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27T16:53:24.705-06:00  INFO 70065 --- [ticket-service] [io-64976-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27T16:53:24.707-06:00  INFO 70065 --- [ticket-service] [io-64976-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-27T16:53:25.001-06:00  INFO 70065 --- [ticket-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-27T16:53:27.014-06:00  INFO 70065 --- [ticket-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete

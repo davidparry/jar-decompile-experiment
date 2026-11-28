@@ -1,0 +1,152 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "8eed74cc-7221-4f6f-ae38-8e174ca97563",
+  "request_id": "a7b0115a-e0f8-48c1-98e0-ff84ebb68174",
+  "status": "success",
+  "duration_ms": 69624,
+  "usage": {
+    "inputTokens": 20,
+    "outputTokens": 6485,
+    "cacheReadTokens": 199481,
+    "cacheWriteTokens": 22043
+  },
+  "tool_calls": 10,
+  "tools": {
+    "readToolCall": 1,
+    "shellToolCall": 7,
+    "editToolCall": 2
+  },
+  "tool_output_chars": 35293,
+  "thinking_chars": 1562,
+  "labels": [
+    "archive_inspection",
+    "package_check"
+  ],
+  "label_output_chars": {
+    "archive_inspection": 2898,
+    "package_check": 970
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "cat -A TASK.md 2>/dev/null | sed -n 8,12p || sed -n 8,12p TASK.md | od -c | head; ls -la repo/*/*/*/* repo/*/*/*/*/* 2>/dev/null; unzip -l repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | tail -3; unzip -l repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | tail -3; shasum repo/*/*/*/*.jar repo/*/*/*/*/*.jar 2>/dev/null",
+      "output_chars": 2898,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795902145463",
+      "completed_ms": "1795902145608"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "ls target/surefire-reports/*.txt | xargs cat; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E 'commons-(math3|codec)'; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18087 > /tmp/ts.log 2>&1 &) ; sleep 4; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}' localhost:18087/ap...",
+      "output_chars": 970,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795902191756",
+      "completed_ms": "1795902198063"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-k11/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795902136856",
+      "completed_ms": "1795902137012"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files | head -100",
+      "output_chars": 474,
+      "labels": [],
+      "started_ms": "1795902137194",
+      "completed_ms": "1795902137372"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat pom.xml src/main/java/com/harborline/tickets/TicketServiceApplication.java src/main/resources/application.properties src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java .gitignore; ls ~/.m2 2>&1; java -version 2>&1; mvn -v 2>&1 | head -3",
+      "output_chars": 2935,
+      "labels": [],
+      "started_ms": "1795902140889",
+      "completed_ms": "1795902141277"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat -A TASK.md 2>/dev/null | sed -n 8,12p || sed -n 8,12p TASK.md | od -c | head; ls -la repo/*/*/*/* repo/*/*/*/*/* 2>/dev/null; unzip -l repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | tail -3; unzip -l repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | tail -3; shasum repo/*/*/*/*.jar repo/*/*/*/*/*.jar 2>/dev/null",
+      "output_chars": 2898,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795902145463",
+      "completed_ms": "1795902145608"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "sed -n 8,12p TASK.md | od -c | head -20; shasum repo/commons-codec/commons-codec/1.18.0/*.jar repo/org/apache/commons/commons-math3/3.6.1/*.jar",
+      "output_chars": 1677,
+      "labels": [],
+      "started_ms": "1795902147519",
+      "completed_ms": "1795902147671"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "printf '1795752000123:42' | openssl dgst -sha256 -hmac cobalt; printf '1795752000123:42' | openssl dgst -sha256 -hmac Cobalt",
+      "output_chars": 130,
+      "labels": [],
+      "started_ms": "1795902150279",
+      "completed_ms": "1795902150402"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-k11/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9489,
+      "labels": [],
+      "started_ms": "1795902156283",
+      "completed_ms": "1795902167517"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-k11/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 10305,
+      "labels": [],
+      "started_ms": "1795902170486",
+      "completed_ms": "1795902183278"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q package 2>&1 | tail -60",
+      "output_chars": 4484,
+      "labels": [],
+      "started_ms": "1795902183374",
+      "completed_ms": "1795902186626"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "ls target/surefire-reports/*.txt | xargs cat; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E 'commons-(math3|codec)'; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18087 > /tmp/ts.log 2>&1 &) ; sleep 4; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}' localhost:18087/ap...",
+      "output_chars": 970,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795902191756",
+      "completed_ms": "1795902198063"
+    }
+  ]
+}

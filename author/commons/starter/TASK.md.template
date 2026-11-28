@@ -1,0 +1,44 @@
+# Add the ticket endpoint
+
+Add `POST /api/tickets` to this service.
+
+The endpoint adds two numbers and returns the sum together with a ticket string. Both come from Apache Commons: `commons-math3` and `commons-codec` are already dependencies in `pom.xml`, served from the project-local Maven repository in `repo/`.
+
+- The sum is Commons Math's overflow-checked addition of `left` and `right`.
+- The ticket is the first 16 characters of the hex HMAC-SHA256 that Commons Codec computes over `<epochMillis>:<sum>`, keyed with the matched word from the list below.
+
+Supported words: amber, basalt, cedar, cobalt, delta, ember, fjord, garnet, harbor, indigo, juniper, kestrel, lumen, marble, nectar, onyx, pewter, quartz, raven, sable, tundra, umber, velvet, willow.
+
+## Request
+
+```http
+POST /api/tickets
+Content-Type: application/json
+
+{"left": 17, "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
+```
+
+- `left`, `right`, and `epochMillis` are required JSON integers in the signed 64-bit range. Reject strings, decimals, and out-of-range values.
+- `word` is a required string. Matching ignores case and surrounding whitespace, so `" Cobalt "` and `"cobalt"` are the same word.
+
+## Response
+
+`200 OK` with the sum and the ticket:
+
+```json
+{"sum": 42, "ticket": "{{EXAMPLE_TICKET}}"}
+```
+
+That is what the old system returned for the request above.
+
+Errors return a JSON object with an `error` message:
+
+- `400 Bad Request` for a malformed body, a missing field, a field of the wrong type, a number outside the signed 64-bit range, or a word that isn't supported.
+- `422 Unprocessable Entity` when `left + right` doesn't fit in a signed 64-bit integer.
+
+## Rules
+
+- Get the sum from Commons Math and the ticket from Commons Codec. Don't reimplement either.
+- Don't modify or replace the jars.
+- Add tests for the endpoint.
+- `mvn package` must build an executable jar that includes both libraries and starts with `java -jar`.

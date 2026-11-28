@@ -1,0 +1,43 @@
+{
+  "trial": "J2",
+  "condition": "jar-only",
+  "model": "claude-opus-5-5-medium",
+  "prompt": "Implement the endpoint described in TASK.md.",
+  "cli_version": "2026.11.22-e9042b2",
+  "workspace": "/private/tmp/hl-j2/ticket-service",
+  "command": [
+    "agent",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--force",
+    "--trust",
+    "--sandbox",
+    "disabled",
+    "--model",
+    "claude-opus-5-5-medium",
+    "--workspace",
+    "/private/tmp/hl-j2/ticket-service",
+    "Implement the endpoint described in TASK.md."
+  ],
+  "env_keys": [
+    "HOME",
+    "JAVA_HOME",
+    "LANG",
+    "LOGNAME",
+    "MAVEN_HOME",
+    "PATH",
+    "SHELL",
+    "TERM",
+    "TMPDIR",
+    "USER"
+  ],
+  "started_at": "2026-11-27T22:15:27+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 95.0,
+  "ended_at": "2026-11-27T22:17:02+00:00",
+  "leftover_pids_killed": [
+    40791
+  ]
+}

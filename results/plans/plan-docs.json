@@ -1,0 +1,137 @@
+[
+  {
+    "trial": "D1",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D1",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D1",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D2",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D2",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D2",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D3",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D3",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D3",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D4",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D4",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D4",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D5",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D5",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D5",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D6",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D6",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D6",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D7",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D7",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D7",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D8",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D8",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D8",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
+  {
+    "trial": "D9",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/D9",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/D9",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  }
+]

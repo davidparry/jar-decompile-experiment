@@ -1,0 +1,50 @@
+[
+  {
+    "trial": "S1",
+    "condition": "source",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S1",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S1"
+  },
+  {
+    "trial": "S2",
+    "condition": "source",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S2",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S2"
+  },
+  {
+    "trial": "S3",
+    "condition": "source",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S3",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S3"
+  },
+  {
+    "trial": "S4",
+    "condition": "source",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S4",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S4"
+  },
+  {
+    "trial": "S5",
+    "condition": "source",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S5",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S5"
+  },
+  {
+    "trial": "S6",
+    "condition": "source",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S6",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S6"
+  }
+]

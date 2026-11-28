@@ -1,0 +1,67 @@
+Round 3 pre-flight, November 28, 2026, Cursor CLI 2026.11.22-e9042b2.
+
+A scratch home built by launch_blind.make_home() with both docs servers in ~/.cursor/mcp.json:
+
+  {"mcpServers": {"context7": {"url": "https://mcp.context7.com/mcp"},
+                  "javadocs": {"url": "https://www.javadocs.dev/mcp"}}}
+
+agent mcp list
+  context7: ready
+  javadocs: ready
+
+agent mcp list-tools context7
+  - query-docs (libraryId, query, language, version)
+  - resolve-library-id (query, libraryName)
+
+agent mcp list-tools javadocs
+  - get_javadoc_index (groupId, artifactId, version)
+  - get_javadoc_symbol (groupId, artifactId, version, link)
+  - get_latest_version (groupId, artifactId, includePreReleases)
+  - get_source_file (groupId, artifactId, version, link, startLine, endLine, grep)
+  - list_javadoc_symbols (groupId, artifactId, version, filter)
+  - list_source_files (groupId, artifactId, version)
+  - search_artifacts (query)
+  - symbol_to_artifact (query)
+
+Headless call check (agent -p --approve-mcps, composer-2.5, a two-call connectivity prompt):
+  javadocs get_latest_version commons-codec:commons-codec -> {"result":"1.23.0"}
+  context7 resolve-library-id -> the server answered with an input validation error
+    (the agent sent libraryName without query), so the call reached it.
+
+Direct JSON-RPC calls to https://www.javadocs.dev/mcp (no sign-in, server javadocs.dev 0.0.2):
+  see ticket-kit.txt (no artifact com.harborline:ticket-kit on Maven Central),
+  codec-symbols.txt (commons-codec 1.18.0 documents org.apache.commons.codec.digest.HmacUtils), and
+  commons-sources.txt (sources for both Commons versions, and HmacUtils' hmacSha256Hex marked @Deprecated).
+
+=== ticket-kit.txt
+## symbol_to_artifact com.harborline.ticketkit.TicketKit
+{"result":[]}
+
+## search_artifacts ticket-kit
+{"result":[]}
+
+## get_latest_version com.harborline:ticket-kit
+Maven Central has no artifact com.harborline:ticket-kit. Check the spelling, or use search_artifacts to find the exact groupId:artifactId (Scala artifactIds usually carry a suffix such as _3 or _2.13).
+[isError=true]
+
+=== codec-symbols.txt
+## list_javadoc_symbols commons-codec 1.18.0 filter HmacUtils
+{"result":[{"link":"org/apache/commons/codec/digest/HmacUtils.html","external":false,"fqn":"org.apache.commons.codec.digest.HmacUtils","type":"","kind":"","extra":""}]}
+
+=== commons-sources.txt
+## list_source_files org.apache.commons:commons-math3:3.6.1 (entries mentioning ArithmeticUtils)
+source files listed: 996
+org/apache/commons/math3/util/ArithmeticUtils.java
+
+## list_source_files commons-codec:commons-codec:1.18.0 (entries mentioning HmacUtils)
+source files listed: 213
+org/apache/commons/codec/digest/HmacUtils.java
+
+## get_javadoc_symbol commons-codec 1.18.0 HmacUtils.html: the hmacSha256Hex entries
+(page is 44,158 characters)
+### hmacSha256Hex
+@Deprecated public static String [hmacSha256Hex](src-html/org/apache/commons/codec/digest/HmacUtils.html#line-506)(byte[] key, byte[] valueT
+### hmacSha256Hex
+@Deprecated public static String [hmacSha256Hex](src-html/org/apache/commons/codec/digest/HmacUtils.html#line-528)(byte[] key, InputStream v
+### hmacSha256Hex
+@Deprecated public static String [hmacSha256Hex](src-html/org/apache/commons/codec/digest/HmacUtils.html#line-545)(String key, String valueT

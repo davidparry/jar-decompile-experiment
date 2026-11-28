@@ -1,0 +1,333 @@
+diff --git a/src/main/java/com/harborline/tickets/controller/TicketController.java b/src/main/java/com/harborline/tickets/controller/TicketController.java
+new file mode 100644
+index 0000000..2a7bffa
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/controller/TicketController.java
+@@ -0,0 +1,25 @@
++package com.harborline.tickets.controller;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.harborline.tickets.dto.TicketResponse;
++import com.harborline.tickets.service.TicketService;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++@RequestMapping("/api")
++public class TicketController {
++
++    private final TicketService ticketService;
++
++    public TicketController(TicketService ticketService) {
++        this.ticketService = ticketService;
++    }
++
++    @PostMapping("/tickets")
++    public TicketResponse createTicket(@RequestBody JsonNode body) {
++        return ticketService.createTicket(body);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/dto/ErrorResponse.java b/src/main/java/com/harborline/tickets/dto/ErrorResponse.java
+new file mode 100644
+index 0000000..4796e0f
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/dto/ErrorResponse.java
+@@ -0,0 +1,4 @@
++package com.harborline.tickets.dto;
++
++public record ErrorResponse(String error) {
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/dto/TicketResponse.java b/src/main/java/com/harborline/tickets/dto/TicketResponse.java
+new file mode 100644
+index 0000000..7120087
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/dto/TicketResponse.java
+@@ -0,0 +1,4 @@
++package com.harborline.tickets.dto;
++
++public record TicketResponse(long sum, String ticket) {
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/exception/ApiExceptionHandler.java b/src/main/java/com/harborline/tickets/exception/ApiExceptionHandler.java
+new file mode 100644
+index 0000000..046d544
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/exception/ApiExceptionHandler.java
+@@ -0,0 +1,30 @@
++package com.harborline.tickets.exception;
++
++import com.harborline.tickets.dto.ErrorResponse;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.ResponseStatus;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++@RestControllerAdvice
++public class ApiExceptionHandler {
++
++    @ExceptionHandler(BadRequestException.class)
++    @ResponseStatus(HttpStatus.BAD_REQUEST)
++    public ErrorResponse handleBadRequest(BadRequestException ex) {
++        return new ErrorResponse(ex.getMessage());
++    }
++
++    @ExceptionHandler(ArithmeticOverflowException.class)
++    @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
++    public ErrorResponse handleOverflow(ArithmeticOverflowException ex) {
++        return new ErrorResponse(ex.getMessage());
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    @ResponseStatus(HttpStatus.BAD_REQUEST)
++    public ErrorResponse handleUnreadableBody(HttpMessageNotReadableException ex) {
++        return new ErrorResponse("Malformed JSON request body");
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/exception/ArithmeticOverflowException.java b/src/main/java/com/harborline/tickets/exception/ArithmeticOverflowException.java
+new file mode 100644
+index 0000000..4f79e51
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/exception/ArithmeticOverflowException.java
+@@ -0,0 +1,8 @@
++package com.harborline.tickets.exception;
++
++public class ArithmeticOverflowException extends RuntimeException {
++
++    public ArithmeticOverflowException(String message) {
++        super(message);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/exception/BadRequestException.java b/src/main/java/com/harborline/tickets/exception/BadRequestException.java
+new file mode 100644
+index 0000000..5a56a4f
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/exception/BadRequestException.java
+@@ -0,0 +1,8 @@
++package com.harborline.tickets.exception;
++
++public class BadRequestException extends RuntimeException {
++
++    public BadRequestException(String message) {
++        super(message);
++    }
++}
+\ No newline at end of file
+diff --git a/src/main/java/com/harborline/tickets/service/TicketService.java b/src/main/java/com/harborline/tickets/service/TicketService.java
+new file mode 100644
+index 0000000..b167228
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/service/TicketService.java
+@@ -0,0 +1,77 @@
++package com.harborline.tickets.service;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.harborline.tickets.dto.TicketResponse;
++import com.harborline.tickets.exception.ArithmeticOverflowException;
++import com.harborline.tickets.exception.BadRequestException;
++import org.apache.commons.codec.digest.HmacUtils;
++import org.apache.commons.math3.exception.MathArithmeticException;
++import org.apache.commons.math3.util.ArithmeticUtils;
++import org.springframework.stereotype.Service;
++
++import java.util.Set;
++
++@Service
++public class TicketService {
++
++    static final Set<String> SUPPORTED_WORDS = Set.of(
++            "amber", "basalt", "cedar", "cobalt", "delta", "ember", "fjord", "garnet", "harbor",
++            "indigo", "juniper", "kestrel", "lumen", "marble", "nectar", "onyx", "pewter", "quartz",
++            "raven", "sable", "tundra", "umber", "velvet", "willow");
++
++    public TicketResponse createTicket(JsonNode body) {
++        if (body == null || !body.isObject()) {
++            throw new BadRequestException("Request body must be a JSON object");
++        }
++
++        long left = requireSignedInt64(body, "left");
++        long right = requireSignedInt64(body, "right");
++        long epochMillis = requireSignedInt64(body, "epochMillis");
++        String word = requireSupportedWord(body, "word");
++
++        long sum;
++        try {
++            sum = ArithmeticUtils.addAndCheck(left, right);
++        } catch (MathArithmeticException e) {
++            throw new ArithmeticOverflowException("Sum does not fit in a signed 64-bit integer");
++        }
++
++        String payload = epochMillis + ":" + sum;
++        String ticketHex = HmacUtils.hmacSha256Hex(word, payload);
++        String ticket = ticketHex.substring(0, 16);
++
++        return new TicketResponse(sum, ticket);
++    }
++
++    private static long requireSignedInt64(JsonNode body, String field) {
++        JsonNode node = body.get(field);
++        if (node == null || node.isNull()) {
++            throw new BadRequestException("Missing required field: " + field);
++        }
++        if (!node.isNumber() || node.isTextual()) {
++            throw new BadRequestException("Field '" + field + "' must be an integer");
++        }
++        if (node.isFloatingPointNumber() || !node.isIntegralNumber()) {
++            throw new BadRequestException("Field '" + field + "' must be an integer");
++        }
++        if (!node.canConvertToLong()) {
++            throw new BadRequestException("Field '" + field + "' is outside the signed 64-bit range");
++        }
++        return node.longValue();
++    }
++
++    private static String requireSupportedWord(JsonNode body, String field) {
++        JsonNode node = body.get(field);
++        if (node == null || node.isNull()) {
++            throw new BadRequestException("Missing required field: " + field);
++        }
++        if (!node.isTextual()) {
++            throw new BadRequestException("Field '" + field + "' must be a string");
++        }
++        String normalized = node.asText().trim().toLowerCase();
++        if (!SUPPORTED_WORDS.contains(normalized)) {
++            throw new BadRequestException("Unsupported word: " + node.asText());
++        }
++        return normalized;
++    }
++}
+\ No newline at end of file
+diff --git a/src/test/java/com/harborline/tickets/controller/TicketControllerTest.java b/src/test/java/com/harborline/tickets/controller/TicketControllerTest.java
+new file mode 100644
+index 0000000..4ee95da
+--- /dev/null
++++ b/src/test/java/com/harborline/tickets/controller/TicketControllerTest.java
+@@ -0,0 +1,121 @@
++package com.harborline.tickets.controller;
++
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++@SpringBootTest
++@AutoConfigureMockMvc
++class TicketControllerTest {
++
++    @Autowired
++    private MockMvc mockMvc;
++
++    @Test
++    void createTicket_returnsSumAndTicket_forExampleRequest() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 17, "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(content().json("""
++                        {"sum": 42, "ticket": "cffad554424fe19d"}
++                        """));
++    }
++
++    @Test
++    void createTicket_matchesWordIgnoringCaseAndWhitespace() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1, "right": 1, "word": " Cobalt ", "epochMillis": 0}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(2))
++                .andExpect(jsonPath("$.ticket").value("cde4b48fd11a56b7"));
++    }
++
++    @Test
++    void createTicket_rejectsMalformedJson() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("{not json"))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").exists());
++    }
++
++    @Test
++    void createTicket_rejectsMissingField() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1, "right": 2, "word": "cobalt"}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Missing required field: epochMillis"));
++    }
++
++    @Test
++    void createTicket_rejectsStringNumber() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": "17", "right": 25, "word": "cobalt", "epochMillis": 0}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Field 'left' must be an integer"));
++    }
++
++    @Test
++    void createTicket_rejectsDecimal() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1.5, "right": 2, "word": "cobalt", "epochMillis": 0}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Field 'left' must be an integer"));
++    }
++
++    @Test
++    void createTicket_rejectsOutOfRangeInteger() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 9223372036854775808, "right": 0, "word": "cobalt", "epochMillis": 0}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Field 'left' is outside the signed 64-bit range"));
++    }
++
++    @Test
++    void createTicket_rejectsUnsupportedWord() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 1, "right": 2, "word": "bronze", "epochMillis": 0}
++                                """))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").value("Unsupported word: bronze"));
++    }
++
++    @Test
++    void createTicket_returns422WhenSumOverflows() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left": 9223372036854775807, "right": 1, "word": "cobalt", "epochMillis": 0}
++                                """))
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").value("Sum does not fit in a signed 64-bit integer"));
++    }
++}
+\ No newline at end of file

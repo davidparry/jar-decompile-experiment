@@ -1,0 +1,104 @@
+[
+ {
+  "trial": "J19",
+  "condition": "jar-only-docs",
+  "model": "composer-2.5",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J19",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J19",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ },
+ {
+  "trial": "J20",
+  "condition": "jar-only-docs",
+  "model": "claude-opus-5-5-medium",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J20",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J20",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ },
+ {
+  "trial": "J21",
+  "condition": "jar-only-docs",
+  "model": "composer-2.5",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J21",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J21",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ },
+ {
+  "trial": "J22",
+  "condition": "jar-only-docs",
+  "model": "claude-opus-5-5-medium",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J22",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J22",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ },
+ {
+  "trial": "J23",
+  "condition": "jar-only-docs",
+  "model": "composer-2.5",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J23",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J23",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ },
+ {
+  "trial": "J24",
+  "condition": "jar-only-docs",
+  "model": "claude-opus-5-5-medium",
+  "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+  "out": "/Users/davidparry/.local/share/hl-runner/runs/J24",
+  "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J24",
+  "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-jar",
+  "mcp_servers": {
+   "context7": {
+    "url": "https://mcp.context7.com/mcp"
+   },
+   "javadocs": {
+    "url": "https://www.javadocs.dev/mcp"
+   }
+  }
+ }
+]

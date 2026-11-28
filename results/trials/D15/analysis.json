@@ -1,0 +1,200 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "42ca79f0-5617-4f6b-9658-b4014f0493c5",
+  "request_id": "784eb022-3809-4197-9f90-6ed1982b9a4a",
+  "status": "success",
+  "duration_ms": 104878,
+  "usage": {
+    "inputTokens": 22,
+    "outputTokens": 10733,
+    "cacheReadTokens": 244647,
+    "cacheWriteTokens": 26708
+  },
+  "tool_calls": 16,
+  "tools": {
+    "readToolCall": 5,
+    "shellToolCall": 6,
+    "editToolCall": 5
+  },
+  "tool_output_chars": 63237,
+  "thinking_chars": 3421,
+  "labels": [
+    "archive_inspection",
+    "package_check"
+  ],
+  "label_output_chars": {
+    "archive_inspection": 526,
+    "package_check": 546
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "shasum ~/.m2/repository/commons-codec/commons-codec/1.18.0/*.jar ~/.m2/repository/org/apache/commons/commons-math3/3.6.1/*.jar 2>&1; cat ~/.m2/repository/commons-codec/commons-codec/1.18.0/*.sha1 2>&1; unzip -l repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | grep -i -E \"HmacUtils|MANIFEST\"",
+      "output_chars": 526,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795904078614",
+      "completed_ms": "1795904078796"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "grep -h \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/ts.log 2>&1 &) ; sleep 6; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}' localhost:180...",
+      "output_chars": 546,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795904150979",
+      "completed_ms": "1795904159273"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795904064963",
+      "completed_ms": "1795904065040"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files; git log --oneline | head",
+      "output_chars": 505,
+      "labels": [],
+      "started_ms": "1795904065487",
+      "completed_ms": "1795904065640"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/pom.xml",
+      "output_chars": 1886,
+      "labels": [],
+      "started_ms": "1795904068021",
+      "completed_ms": "1795904068078"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795904068385",
+      "completed_ms": "1795904068438"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795904068936",
+      "completed_ms": "1795904068991"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795904069435",
+      "completed_ms": "1795904069491"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat .gitignore; java -version 2>&1; mvn -v 2>&1 | head -3; ls ~/.m2/repository 2>&1 | head",
+      "output_chars": 533,
+      "labels": [],
+      "started_ms": "1795904070167",
+      "completed_ms": "1795904070550"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "printf '1795752000123:42' | openssl dgst -sha256 -hmac cobalt; shasum repo/*/*/*/*.jar repo/*/*/*/*/*/*.jar 2>/dev/null; cat repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.pom | head -30; ls -la repo/*/*/*/ repo/org/apache/commons/commons-math3/3.6.1/",
+      "output_chars": 2565,
+      "labels": [],
+      "started_ms": "1795904074634",
+      "completed_ms": "1795904074782"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "shasum ~/.m2/repository/commons-codec/commons-codec/1.18.0/*.jar ~/.m2/repository/org/apache/commons/commons-math3/3.6.1/*.jar 2>&1; cat ~/.m2/repository/commons-codec/commons-codec/1.18.0/*.sha1 2>&1; unzip -l repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | grep -i -E \"HmacUtils|MANIFEST\"",
+      "output_chars": 526,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795904078614",
+      "completed_ms": "1795904078796"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/java/com/harborline/tickets/TicketService.java",
+      "output_chars": 5040,
+      "labels": [],
+      "started_ms": "1795904094808",
+      "completed_ms": "1795904101560"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9971,
+      "labels": [],
+      "started_ms": "1795904104025",
+      "completed_ms": "1795904115285"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 10275,
+      "labels": [],
+      "started_ms": "1795904118175",
+      "completed_ms": "1795904119914"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9756,
+      "labels": [],
+      "started_ms": "1795904119789",
+      "completed_ms": "1795904120797"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d15/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 14610,
+      "labels": [],
+      "started_ms": "1795904122062",
+      "completed_ms": "1795904141456"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q -o package 2>&1 | tail -60 || mvn -q package 2>&1 | tail -60",
+      "output_chars": 4485,
+      "labels": [],
+      "started_ms": "1795904141887",
+      "completed_ms": "1795904145585"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "grep -h \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/ts.log 2>&1 &) ; sleep 6; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}' localhost:180...",
+      "output_chars": 546,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795904150979",
+      "completed_ms": "1795904159273"
+    }
+  ]
+}

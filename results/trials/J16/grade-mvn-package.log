@@ -1,0 +1,89 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.harborline:ticket-service >--------------------
+[INFO] Building ticket-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ticket-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ ticket-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ticket-service ---
+[INFO] skip non existing resourceDirectory /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ ticket-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ ticket-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.harborline.tickets.TicketServiceApplicationTests
+16:24:37.363 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.harborline.tickets.TicketServiceApplicationTests]: TicketServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:24:37.400 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.harborline.tickets.TicketServiceApplication for test class com.harborline.tickets.TicketServiceApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-28T16:24:37.534-06:00  INFO 82455 --- [ticket-service] [           main] c.h.t.TicketServiceApplicationTests      : Starting TicketServiceApplicationTests using Java 21.0.2 with PID 82455 (started by davidparry in /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build)
+2026-11-28T16:24:37.534-06:00  INFO 82455 --- [ticket-service] [           main] c.h.t.TicketServiceApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T16:24:37.852-06:00  INFO 82455 --- [ticket-service] [           main] c.h.t.TicketServiceApplicationTests      : Started TicketServiceApplicationTests in 0.413 seconds (process running for 0.704)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.862 s -- in com.harborline.tickets.TicketServiceApplicationTests
+[INFO] Running com.harborline.tickets.TicketControllerTests
+2026-11-28T16:24:38.183-06:00  INFO 82455 --- [ticket-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.harborline.tickets.TicketControllerTests]: TicketControllerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-28T16:24:38.186-06:00  INFO 82455 --- [ticket-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.harborline.tickets.TicketServiceApplication for test class com.harborline.tickets.TicketControllerTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-28T16:24:38.197-06:00  INFO 82455 --- [ticket-service] [           main] c.h.tickets.TicketControllerTests        : Starting TicketControllerTests using Java 21.0.2 with PID 82455 (started by davidparry in /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build)
+2026-11-28T16:24:38.197-06:00  INFO 82455 --- [ticket-service] [           main] c.h.tickets.TicketControllerTests        : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T16:24:38.290-06:00  INFO 82455 --- [ticket-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-28T16:24:38.290-06:00  INFO 82455 --- [ticket-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-28T16:24:38.290-06:00  INFO 82455 --- [ticket-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-28T16:24:38.297-06:00  INFO 82455 --- [ticket-service] [           main] c.h.tickets.TicketControllerTests        : Started TicketControllerTests in 0.11 seconds (process running for 1.149)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.197 s -- in com.harborline.tickets.TicketControllerTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ ticket-service ---
+[INFO] Building jar: /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build/target/ticket-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ ticket-service ---
+[INFO] Replacing main artifact /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build/target/ticket-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /private/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/tmpxnryyb4a/build/target/ticket-service-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.253 s
+[INFO] Finished at: 2026-11-28T16:24:38-06:00
+[INFO] ------------------------------------------------------------------------
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/davidparry/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release

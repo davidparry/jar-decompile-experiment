@@ -1,0 +1,1599 @@
+{
+  "summary": {
+    "runs": 99,
+    "runs_with_listing": 41,
+    "listing_tokens_mean": 2766.512195121951,
+    "listing_tokens_max": 6923,
+    "listing_tokens_resent_mean": 21517.70731707317,
+    "listing_tokens_resent_max": 83076,
+    "share_of_run_mean": 0.0758052187408523,
+    "share_of_run_median": 0.07985914509761338,
+    "share_of_run_max": 0.1940193935317527,
+    "share_of_run_max_trial": "J26",
+    "by_model": {
+      "Claude Opus 5.5": {
+        "runs": 33,
+        "runs_with_listing": 18,
+        "listing_tokens_resent_mean": 22363.444444444445,
+        "share_of_run_mean": 0.08910764699033386,
+        "tokens_per_turn_mean": 28045.440760754398,
+        "r_tokens_turns": 0.947384897533705,
+        "r_tokens_listing": -0.01798236254847485
+      },
+      "Composer 2.5": {
+        "runs": 33,
+        "runs_with_listing": 14,
+        "listing_tokens_resent_mean": 9823.07142857143,
+        "share_of_run_mean": 0.04314801583677137,
+        "tokens_per_turn_mean": 19263.46264076832,
+        "r_tokens_turns": 0.9692459272591145,
+        "r_tokens_listing": 0.08173683616757571
+      },
+      "GPT-5.6 Sol": {
+        "runs": 33,
+        "runs_with_listing": 9,
+        "listing_tokens_resent_mean": 38017.88888888889,
+        "share_of_run_mean": 0.1000004556482373,
+        "tokens_per_turn_mean": 22406.243271273295,
+        "r_tokens_turns": 0.9380285571761845,
+        "r_tokens_listing": 0.24188656429189623
+      }
+    },
+    "jar_only_runs_with_listing": {
+      "Claude Opus 5.5": [
+        9,
+        9
+      ],
+      "Composer 2.5": [
+        5,
+        9
+      ],
+      "GPT-5.6 Sol": [
+        9,
+        9
+      ]
+    },
+    "composer_jar_only": {
+      "read bytecode": {
+        "trials": [
+          "J1",
+          "J10",
+          "J14",
+          "J19",
+          "J23"
+        ],
+        "tokens_mean": 207781,
+        "turns_mean": 10.8
+      },
+      "didn't read bytecode": {
+        "trials": [
+          "J3",
+          "J5",
+          "J12",
+          "J21"
+        ],
+        "tokens_mean": 213224.25,
+        "turns_mean": 11.75
+      }
+    },
+    "commons_against_jar_only": {
+      "Claude Opus 5.5": {
+        "rounds 1 and 2": {
+          "jar_only_mean": 248696.66666666666,
+          "commons_mean": 251923.5,
+          "change": 0.012974976209304545,
+          "commons_runs_with_listing": 0
+        },
+        "round 3": {
+          "jar_only_mean": 231935.33333333334,
+          "commons_mean": 312095,
+          "change": 0.34561213901576004,
+          "commons_runs_with_listing": 0
+        }
+      },
+      "Composer 2.5": {
+        "rounds 1 and 2": {
+          "jar_only_mean": 230170,
+          "commons_mean": 224090.83333333334,
+          "change": -0.026411637774977903,
+          "commons_runs_with_listing": 0
+        },
+        "round 3": {
+          "jar_only_mean": 170260.66666666666,
+          "commons_mean": 341657.6666666667,
+          "change": 1.0066740801359488,
+          "commons_runs_with_listing": 0
+        }
+      },
+      "GPT-5.6 Sol": {
+        "rounds 1 and 2": {
+          "jar_only_mean": 346410.8333333333,
+          "commons_mean": 365547.5,
+          "change": 0.055242691120610754,
+          "commons_runs_with_listing": 0
+        },
+        "round 3": {
+          "jar_only_mean": 504428,
+          "commons_mean": 402408.6666666667,
+          "change": -0.20224756225533336,
+          "commons_runs_with_listing": 0
+        }
+      }
+    },
+    "gpt_jar_only_against_source": {
+      "jar_only_mean": 399083.22222222225,
+      "source_mean": 285661,
+      "gap": 113422.22222222225,
+      "change": 0.3970518279436894,
+      "jar_only_turns_mean": 16.77777777777778,
+      "source_turns_mean": 13.666666666666666,
+      "jar_only_runs_with_listing": 9,
+      "jar_only_runs": 9,
+      "source_runs_with_listing": 0,
+      "source_runs": 9,
+      "listing_tokens_resent_mean": 38017.88888888889,
+      "listing_share_of_gap": 0.33518906739811904
+    }
+  },
+  "runs": [
+    {
+      "trial": "J1",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 233126,
+      "turns": 11,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 957,
+          "sends": 9
+        },
+        {
+          "turn": 3,
+          "tokens": 28,
+          "sends": 8
+        },
+        {
+          "turn": 4,
+          "tokens": 3242,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 4227,
+      "listing_tokens_resent": 31531,
+      "share_of_run": 0.13525303912905468
+    },
+    {
+      "trial": "J2",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 294063,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 4143,
+          "sends": 8
+        }
+      ],
+      "listing_tokens": 4143,
+      "listing_tokens_resent": 33144,
+      "share_of_run": 0.11271054161863274
+    },
+    {
+      "trial": "J3",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 259175,
+      "turns": 14,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "J4",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 223309,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3251,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 3251,
+      "listing_tokens_resent": 16255,
+      "share_of_run": 0.07279151310515922
+    },
+    {
+      "trial": "J5",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 288000,
+      "turns": 15,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "J6",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 199194,
+      "turns": 7,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 4143,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 4143,
+      "listing_tokens_resent": 20715,
+      "share_of_run": 0.1039940962077171
+    },
+    {
+      "trial": "J7",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 461930,
+      "turns": 21,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 1803,
+          "sends": 18
+        }
+      ],
+      "listing_tokens": 1803,
+      "listing_tokens_resent": 32454,
+      "share_of_run": 0.07025739830710281
+    },
+    {
+      "trial": "J8",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 212334,
+      "turns": 11,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3291,
+          "sends": 8
+        }
+      ],
+      "listing_tokens": 3291,
+      "listing_tokens_resent": 26328,
+      "share_of_run": 0.12399333126112634
+    },
+    {
+      "trial": "J9",
+      "round": 1,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 340066,
+      "turns": 16,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 1803,
+          "sends": 13
+        }
+      ],
+      "listing_tokens": 1803,
+      "listing_tokens_resent": 23439,
+      "share_of_run": 0.068924855763293
+    },
+    {
+      "trial": "J10",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 155794,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 5,
+          "tokens": 2189,
+          "sends": 4
+        }
+      ],
+      "listing_tokens": 2189,
+      "listing_tokens_resent": 8756,
+      "share_of_run": 0.056202421145872115
+    },
+    {
+      "trial": "J11",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 261114,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 3595,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 3595,
+      "listing_tokens_resent": 25165,
+      "share_of_run": 0.09637552946222723
+    },
+    {
+      "trial": "J12",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 149603,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "J13",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 226745,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 3608,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3608,
+      "listing_tokens_resent": 21648,
+      "share_of_run": 0.09547288804604291
+    },
+    {
+      "trial": "J14",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Composer 2.5",
+      "tokens": 295322,
+      "turns": 14,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 1393,
+          "sends": 10
+        },
+        {
+          "turn": 5,
+          "tokens": 724,
+          "sends": 9
+        },
+        {
+          "turn": 6,
+          "tokens": 1062,
+          "sends": 8
+        },
+        {
+          "turn": 7,
+          "tokens": 1158,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 4337,
+      "listing_tokens_resent": 37048,
+      "share_of_run": 0.12544950934911722
+    },
+    {
+      "trial": "J15",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "Claude Opus 5.5",
+      "tokens": 287755,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 4143,
+          "sends": 8
+        }
+      ],
+      "listing_tokens": 4143,
+      "listing_tokens_resent": 33144,
+      "share_of_run": 0.11518131744018349
+    },
+    {
+      "trial": "J16",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 319479,
+      "turns": 14,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3367,
+          "sends": 11
+        }
+      ],
+      "listing_tokens": 3367,
+      "listing_tokens_resent": 37037,
+      "share_of_run": 0.11592937250961723
+    },
+    {
+      "trial": "J17",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 391006,
+      "turns": 16,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3361,
+          "sends": 13
+        }
+      ],
+      "listing_tokens": 3361,
+      "listing_tokens_resent": 43693,
+      "share_of_run": 0.1117450883106653
+    },
+    {
+      "trial": "J18",
+      "round": 2,
+      "condition": "jar-only",
+      "model": "GPT-5.6 Sol",
+      "tokens": 353650,
+      "turns": 16,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 1762,
+          "sends": 13
+        }
+      ],
+      "listing_tokens": 1762,
+      "listing_tokens_resent": 22906,
+      "share_of_run": 0.06477025307507422
+    },
+    {
+      "trial": "S1",
+      "round": 1,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 188878,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 5,
+          "tokens": 113,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 113,
+      "listing_tokens_resent": 565,
+      "share_of_run": 0.002991348913054988
+    },
+    {
+      "trial": "S2",
+      "round": 1,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 266138,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 21510,
+      "share_of_run": 0.08082273106433505
+    },
+    {
+      "trial": "S3",
+      "round": 1,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 185313,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 908,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 5448,
+      "share_of_run": 0.029398908873095788
+    },
+    {
+      "trial": "S4",
+      "round": 1,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 258160,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 21510,
+      "share_of_run": 0.08332042144406569
+    },
+    {
+      "trial": "S5",
+      "round": 1,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 255379,
+      "turns": 11,
+      "listings": [
+        {
+          "turn": 5,
+          "tokens": 908,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 5448,
+      "share_of_run": 0.021332999189440007
+    },
+    {
+      "trial": "S6",
+      "round": 1,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 260137,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 21510,
+      "share_of_run": 0.08268719943721962
+    },
+    {
+      "trial": "S7",
+      "round": 1,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 208063,
+      "turns": 11,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S8",
+      "round": 1,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 312783,
+      "turns": 15,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S9",
+      "round": 1,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 332630,
+      "turns": 16,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S10",
+      "round": 2,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 252492,
+      "turns": 11,
+      "listings": [
+        {
+          "turn": 6,
+          "tokens": 908,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 4540,
+      "share_of_run": 0.017980767707491723
+    },
+    {
+      "trial": "S11",
+      "round": 2,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 263018,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3576,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3576,
+      "listing_tokens_resent": 21456,
+      "share_of_run": 0.08157616588978701
+    },
+    {
+      "trial": "S12",
+      "round": 2,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 285002,
+      "turns": 12,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 949,
+          "sends": 8
+        }
+      ],
+      "listing_tokens": 949,
+      "listing_tokens_resent": 7592,
+      "share_of_run": 0.026638409555020667
+    },
+    {
+      "trial": "S13",
+      "round": 2,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 257854,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3432,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3432,
+      "listing_tokens_resent": 20592,
+      "share_of_run": 0.07985914509761338
+    },
+    {
+      "trial": "S14",
+      "round": 2,
+      "condition": "source",
+      "model": "Composer 2.5",
+      "tokens": 186916,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 908,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 5448,
+      "share_of_run": 0.029146782511930494
+    },
+    {
+      "trial": "S15",
+      "round": 2,
+      "condition": "source",
+      "model": "Claude Opus 5.5",
+      "tokens": 229508,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 17925,
+      "share_of_run": 0.07810185265873085
+    },
+    {
+      "trial": "S16",
+      "round": 2,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 331182,
+      "turns": 16,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S17",
+      "round": 2,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 240918,
+      "turns": 12,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S18",
+      "round": 2,
+      "condition": "source",
+      "model": "GPT-5.6 Sol",
+      "tokens": 194185,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K1",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 263742,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K2",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 217526,
+      "turns": 8,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K3",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 228886,
+      "turns": 12,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K4",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 274218,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K5",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 187951,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K6",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 239075,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K7",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 616463,
+      "turns": 18,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K8",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 266818,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K9",
+      "round": 1,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 434926,
+      "turns": 19,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K10",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 206679,
+      "turns": 11,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K11",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 228029,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K12",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 319613,
+      "turns": 16,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K13",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 312836,
+      "turns": 11,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K14",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Composer 2.5",
+      "tokens": 137674,
+      "turns": 8,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K15",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "Claude Opus 5.5",
+      "tokens": 239857,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K16",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 327762,
+      "turns": 16,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K17",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 365242,
+      "turns": 16,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "K18",
+      "round": 2,
+      "condition": "known-jar",
+      "model": "GPT-5.6 Sol",
+      "tokens": 182074,
+      "turns": 11,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D1",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 162426,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D2",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 241845,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D3",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 281443,
+      "turns": 14,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D4",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 238130,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D5",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 132602,
+      "turns": 8,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D6",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 186373,
+      "turns": 7,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D7",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 231319,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D8",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 480016,
+      "turns": 21,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D9",
+      "round": 1,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 263791,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D10",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 220976,
+      "turns": 12,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D11",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 239999,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D12",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 160133,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D13",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 231734,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D14",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Composer 2.5",
+      "tokens": 186890,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D15",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "Claude Opus 5.5",
+      "tokens": 282110,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D16",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 573775,
+      "turns": 21,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D17",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 380478,
+      "turns": 18,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D18",
+      "round": 2,
+      "condition": "known-jar-context7",
+      "model": "GPT-5.6 Sol",
+      "tokens": 474333,
+      "turns": 19,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "J19",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Composer 2.5",
+      "tokens": 179443,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 5,
+          "tokens": 1393,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 1393,
+      "listing_tokens_resent": 6965,
+      "share_of_run": 0.038814553925201875
+    },
+    {
+      "trial": "J20",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 229984,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 4143,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 4143,
+      "listing_tokens_resent": 24858,
+      "share_of_run": 0.1080857798803395
+    },
+    {
+      "trial": "J21",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Composer 2.5",
+      "tokens": 156119,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "J22",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 230492,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 3699,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3699,
+      "listing_tokens_resent": 22194,
+      "share_of_run": 0.09628967599743159
+    },
+    {
+      "trial": "J23",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Composer 2.5",
+      "tokens": 175220,
+      "turns": 10,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 908,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 6356,
+      "share_of_run": 0.03627439789978313
+    },
+    {
+      "trial": "J24",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 235330,
+      "turns": 8,
+      "listings": [
+        {
+          "turn": 2,
+          "tokens": 4143,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 4143,
+      "listing_tokens_resent": 24858,
+      "share_of_run": 0.1056303913653168
+    },
+    {
+      "trial": "J25",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 772509,
+      "turns": 28,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 1762,
+          "sends": 25
+        }
+      ],
+      "listing_tokens": 1762,
+      "listing_tokens_resent": 44050,
+      "share_of_run": 0.057021989387825905
+    },
+    {
+      "trial": "J26",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 428184,
+      "turns": 16,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 6923,
+          "sends": 12
+        }
+      ],
+      "listing_tokens": 6923,
+      "listing_tokens_resent": 83076,
+      "share_of_run": 0.1940193935317527
+    },
+    {
+      "trial": "J27",
+      "round": 3,
+      "condition": "jar-only-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 312591,
+      "turns": 13,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 3242,
+          "sends": 9
+        }
+      ],
+      "listing_tokens": 3242,
+      "listing_tokens_resent": 29178,
+      "share_of_run": 0.09334241868767815
+    },
+    {
+      "trial": "S19",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Composer 2.5",
+      "tokens": 173836,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 908,
+          "sends": 5
+        }
+      ],
+      "listing_tokens": 908,
+      "listing_tokens_resent": 4540,
+      "share_of_run": 0.026116569640350674
+    },
+    {
+      "trial": "S20",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 266775,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 21510,
+      "share_of_run": 0.08062974416643238
+    },
+    {
+      "trial": "S21",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Composer 2.5",
+      "tokens": 201704,
+      "turns": 11,
+      "listings": [
+        {
+          "turn": 4,
+          "tokens": 949,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 949,
+      "listing_tokens_resent": 6643,
+      "share_of_run": 0.032934398921191446
+    },
+    {
+      "trial": "S22",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 270738,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 3585,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 3585,
+      "listing_tokens_resent": 21510,
+      "share_of_run": 0.07944950468718835
+    },
+    {
+      "trial": "S23",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Composer 2.5",
+      "tokens": 260121,
+      "turns": 14,
+      "listings": [
+        {
+          "turn": 7,
+          "tokens": 949,
+          "sends": 7
+        }
+      ],
+      "listing_tokens": 949,
+      "listing_tokens_resent": 6643,
+      "share_of_run": 0.025538114954194394
+    },
+    {
+      "trial": "S24",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 255852,
+      "turns": 9,
+      "listings": [
+        {
+          "turn": 3,
+          "tokens": 2173,
+          "sends": 6
+        }
+      ],
+      "listing_tokens": 2173,
+      "listing_tokens_resent": 13038,
+      "share_of_run": 0.05095914825758642
+    },
+    {
+      "trial": "S25",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 269231,
+      "turns": 12,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S26",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 422564,
+      "turns": 18,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "S27",
+      "round": 3,
+      "condition": "source-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 259393,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D19",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Composer 2.5",
+      "tokens": 613984,
+      "turns": 24,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D20",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 356526,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D21",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Composer 2.5",
+      "tokens": 243228,
+      "turns": 13,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D22",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 312776,
+      "turns": 11,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D23",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Composer 2.5",
+      "tokens": 167761,
+      "turns": 9,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D24",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "Claude Opus 5.5",
+      "tokens": 266983,
+      "turns": 10,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D25",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 440082,
+      "turns": 19,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D26",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 537694,
+      "turns": 19,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    },
+    {
+      "trial": "D27",
+      "round": 3,
+      "condition": "known-jar-docs",
+      "model": "GPT-5.6 Sol",
+      "tokens": 229450,
+      "turns": 12,
+      "listings": [],
+      "listing_tokens": 0,
+      "listing_tokens_resent": 0,
+      "share_of_run": 0.0
+    }
+  ]
+}

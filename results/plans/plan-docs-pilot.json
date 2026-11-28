@@ -1,0 +1,17 @@
+[
+  {
+    "trial": "PD1",
+    "condition": "known-jar-context7",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/pilot/PD1-composer",
+    "archive": "/Users/davidparry/.local/share/hl-runner/pilot/PD1-composer/trial-root",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known",
+    "mcp_servers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  }
+]

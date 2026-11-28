@@ -1,0 +1,5 @@
+javap -public (signatures)         214 chars     49 o200k tokens
+javap -c | head -80               2970 chars    908 o200k tokens
+javap -public -s -c               5623 chars   1762 o200k tokens
+javap -c -p -constants           10368 chars   3251 o200k tokens
+TicketKit.java (source)           2128 chars    666 o200k tokens

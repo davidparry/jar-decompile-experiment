@@ -1,0 +1,130 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "b0ed95eb-e56d-41ab-9354-1d01568b3769",
+  "request_id": "46ecd13f-b62c-4474-a282-8abb929bb9be",
+  "status": "success",
+  "duration_ms": 71378,
+  "usage": {
+    "inputTokens": 16,
+    "outputTokens": 7773,
+    "cacheReadTokens": 155906,
+    "cacheWriteTokens": 22678
+  },
+  "tool_calls": 9,
+  "tools": {
+    "readToolCall": 1,
+    "shellToolCall": 5,
+    "editToolCall": 3
+  },
+  "tool_output_chars": 36744,
+  "thinking_chars": 1643,
+  "labels": [
+    "package_check"
+  ],
+  "label_output_chars": {
+    "package_check": 534
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "grep -h \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 >/tmp/ts.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089 >/dev/null && break; sleep 0.5; done; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, ...",
+      "output_chars": 534,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795894926926",
+      "completed_ms": "1795894930275"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d6/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795894867617",
+      "completed_ms": "1795894867694"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files | head -100",
+      "output_chars": 474,
+      "labels": [],
+      "started_ms": "1795894868162",
+      "completed_ms": "1795894868334"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat pom.xml src/main/java/com/harborline/tickets/*.java src/main/resources/application.properties src/test/java/com/harborline/tickets/*.java .gitignore; sed -n '8,12p' TASK.md | cat -A | head; ls repo -R | head -30; java -version 2>&1; mvn -v 2>&1 | head -3",
+      "output_chars": 3041,
+      "labels": [],
+      "started_ms": "1795894871800",
+      "completed_ms": "1795894872174"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "sed -n '8,12p' TASK.md | cat -v; printf '1795752000123:42' | openssl dgst -sha256 -hmac cobalt; shasum -a 1 repo/*/*/*/*/*.jar repo/*/*/*/*/*/*.jar 2>/dev/null; ls -la repo/commons-codec/commons-codec/1.18.0 repo/org/apache/commons/commons-math3/3.6.1",
+      "output_chars": 1137,
+      "labels": [],
+      "started_ms": "1795894875457",
+      "completed_ms": "1795894875595"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d6/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 8333,
+      "labels": [],
+      "started_ms": "1795894884814",
+      "completed_ms": "1795894893894"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d6/ticket-service/src/main/java/com/harborline/tickets/TicketService.java",
+      "output_chars": 4106,
+      "labels": [],
+      "started_ms": "1795894893696",
+      "completed_ms": "1795894899056"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d6/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 12665,
+      "labels": [],
+      "started_ms": "1795894898897",
+      "completed_ms": "1795894915372"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q package 2>&1 | tail -60; ls target/*.jar",
+      "output_chars": 4523,
+      "labels": [],
+      "started_ms": "1795894918088",
+      "completed_ms": "1795894921292"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "grep -h \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E \"commons-(math3|codec)\"; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 >/tmp/ts.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089 >/dev/null && break; sleep 0.5; done; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, ...",
+      "output_chars": 534,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795894926926",
+      "completed_ms": "1795894930275"
+    }
+  ]
+}

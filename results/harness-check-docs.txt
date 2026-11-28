@@ -1,0 +1,44 @@
+Docs-server harness check, November 28, 2026 (Cursor CLI 2026.11.22-e9042b2)
+
+1. Context7 loads from a trial-style home.
+
+   The home was built the way launch_blind.py builds one (a link to the login keychain and nothing else
+   from the real home), plus ~/.cursor/mcp.json:
+
+     {"mcpServers": {"context7": {"url": "https://mcp.context7.com/mcp"}}}
+
+   $ agent mcp list
+   context7: ready
+
+   $ agent mcp list-tools context7
+   Tools for context7 (2):
+   - query-docs (libraryId, query, language, version)
+   - resolve-library-id (query, libraryName)
+
+   No other MCP server was listed.
+
+2. A headless agent can call it.
+
+   Same kind of home, outside any trial:
+
+     agent -p --output-format stream-json --force --trust --sandbox disabled --model composer-2.5 \
+       --workspace <empty folder> --approve-mcps \
+       "Call the context7 MCP server's resolve-library-id tool once with libraryName 'Apache Commons Codec'
+        and query 'HMAC-SHA256 hex'. Then reply with the first library ID it returned and nothing else.
+        Do not run shell commands."
+
+   harness-check-docs-trace.jsonl is that run's trace. The CLI lists MCP tools by name only, so the agent
+   first fetched the tool's schema (a getMcpToolsToolCall with server "context7"), then made one
+   mcpToolCall with serverIdentifier "context7" and toolName "resolve-library-id". The tool returned
+   /apache/commons-codec as its first match; the agent's one-line reply shortened it to /commons-codec.
+
+3. What Context7 indexed when the D runs went (resolve-library-id and query-docs, called directly).
+
+   - "Apache Commons Codec": /apache/commons-codec (747 code snippets) and
+     /websites/commons_apache_proper_commons-codec_apidocs (2,355). The apidocs entry has the HmacUtils
+     page and marks the static hmacSha256Hex methods deprecated since 1.11. It has no 1.18.0-specific
+     documentation and serves the current version instead.
+   - "Apache Commons Math" and "commons-math3": no Commons Math entry. The matches were Commons Lang, CSV,
+     Exec, Pool, Net, Collections, and IO. query-docs on /apache/commons-math returned
+     "Library "/apache/commons-math" not found."
+   - "ticket-kit": no entry. The only match was an unrelated "Ticket Generator" API.

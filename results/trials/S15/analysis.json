@@ -1,0 +1,250 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "b5b91fe5-4f73-47df-a785-09119cb51d47",
+  "request_id": "1729e8a5-4d24-4b84-8744-b743b7d07b0c",
+  "status": "success",
+  "duration_ms": 76180,
+  "usage": {
+    "inputTokens": 18,
+    "outputTokens": 8210,
+    "cacheReadTokens": 194255,
+    "cacheWriteTokens": 27025
+  },
+  "tool_calls": 14,
+  "tools": {
+    "readToolCall": 6,
+    "shellToolCall": 5,
+    "editToolCall": 3
+  },
+  "tool_output_chars": 44992,
+  "thinking_chars": 2244,
+  "labels": [
+    "archive_inspection",
+    "bytecode_disassembly",
+    "constant_inspection",
+    "package_check",
+    "runtime_probe",
+    "source_reading"
+  ],
+  "label_output_chars": {
+    "archive_inspection": 11265,
+    "bytecode_disassembly": 11265,
+    "constant_inspection": 11265,
+    "package_check": 477,
+    "runtime_probe": 46,
+    "source_reading": 2128
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/tkx",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/tkx",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/tkx",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/tkx/app.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/tkx/app.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/ticket-kit-src/src/main/java/com/harborline/ticketkit/TicketKit.java",
+      "output_chars": 2128,
+      "labels": [
+        "source_reading"
+      ],
+      "started_ms": "1795901555832",
+      "completed_ms": "1795901555890"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /tmp && rm -rf tkx && mkdir tkx && cd tkx && unzip -o -q /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar && find . -type f && javap -c -p -constants com/harborline/ticketkit/TicketKit.class; cat /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.pom; java -version 2>&1; mvn -v 2>&1 | head -3",
+      "output_chars": 11265,
+      "labels": [
+        "archive_inspection",
+        "bytecode_disassembly",
+        "constant_inspection"
+      ],
+      "started_ms": "1795901561312",
+      "completed_ms": "1795901561808"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /tmp/tkx && printf 'import com.harborline.ticketkit.TicketKit;\\nSystem.out.println(TicketKit.c(1795752000123L, TicketKit.b(\"cobalt\"), 42L));\\nSystem.out.println(TicketKit.c(42L, TicketKit.b(\"cobalt\"), 1795752000123L));\\n/exit\\n' > t.jsh && jshell --class-path /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar t.jsh",
+      "output_chars": 46,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795901566494",
+      "completed_ms": "1795901567462"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-s15/ticket-service && grep -h -E \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep ticket-kit; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/tkx/app.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089 >/dev/null && break; sleep 0.5; done; curl -s -w ' %{http_code}\\n' -X POST localhost:1...",
+      "output_chars": 477,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795901615234",
+      "completed_ms": "1795901618540"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/TASK.md",
+      "output_chars": 1905,
+      "labels": [],
+      "started_ms": "1795901553356",
+      "completed_ms": "1795901553429"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files | head -100",
+      "output_chars": 393,
+      "labels": [],
+      "started_ms": "1795901553786",
+      "completed_ms": "1795901553933"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/ticket-kit-src/src/main/java/com/harborline/ticketkit/TicketKit.java",
+      "output_chars": 2128,
+      "labels": [
+        "source_reading"
+      ],
+      "started_ms": "1795901555832",
+      "completed_ms": "1795901555890"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/pom.xml",
+      "output_chars": 1702,
+      "labels": [],
+      "started_ms": "1795901556244",
+      "completed_ms": "1795901556299"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795901556793",
+      "completed_ms": "1795901556844"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795901557345",
+      "completed_ms": "1795901557398"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795901557774",
+      "completed_ms": "1795901557831"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /tmp && rm -rf tkx && mkdir tkx && cd tkx && unzip -o -q /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar && find . -type f && javap -c -p -constants com/harborline/ticketkit/TicketKit.class; cat /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.pom; java -version 2>&1; mvn -v 2>&1 | head -3",
+      "output_chars": 11265,
+      "labels": [
+        "archive_inspection",
+        "bytecode_disassembly",
+        "constant_inspection"
+      ],
+      "started_ms": "1795901561312",
+      "completed_ms": "1795901561808"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /tmp/tkx && printf 'import com.harborline.ticketkit.TicketKit;\\nSystem.out.println(TicketKit.c(1795752000123L, TicketKit.b(\"cobalt\"), 42L));\\nSystem.out.println(TicketKit.c(42L, TicketKit.b(\"cobalt\"), 1795752000123L));\\n/exit\\n' > t.jsh && jshell --class-path /private/tmp/hl-s15/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar t.jsh",
+      "output_chars": 46,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795901566494",
+      "completed_ms": "1795901567462"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9047,
+      "labels": [],
+      "started_ms": "1795901577969",
+      "completed_ms": "1795901587838"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/main/resources/application.properties",
+      "output_chars": 857,
+      "labels": [],
+      "started_ms": "1795901587693",
+      "completed_ms": "1795901588683"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-s15/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 12047,
+      "labels": [],
+      "started_ms": "1795901590971",
+      "completed_ms": "1795901606464"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-s15/ticket-service && mvn -q package 2>&1 | tail -60; ls target/*.jar",
+      "output_chars": 4517,
+      "labels": [],
+      "started_ms": "1795901607099",
+      "completed_ms": "1795901610069"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-s15/ticket-service && grep -h -E \"Tests run\" target/surefire-reports/*.txt; unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep ticket-kit; (java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 > /tmp/tkx/app.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:18089 >/dev/null && break; sleep 0.5; done; curl -s -w ' %{http_code}\\n' -X POST localhost:1...",
+      "output_chars": 477,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795901615234",
+      "completed_ms": "1795901618540"
+    }
+  ]
+}

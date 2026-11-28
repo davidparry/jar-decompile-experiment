@@ -1,0 +1,216 @@
+diff --git a/src/main/java/com/harborline/tickets/TicketController.java b/src/main/java/com/harborline/tickets/TicketController.java
+new file mode 100644
+index 0000000..e0d622a
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketController.java
+@@ -0,0 +1,111 @@
++package com.harborline.tickets;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import java.util.Locale;
++import java.util.Map;
++import java.util.Set;
++import org.apache.commons.codec.digest.HmacAlgorithms;
++import org.apache.commons.codec.digest.HmacUtils;
++import org.apache.commons.math3.exception.MathArithmeticException;
++import org.apache.commons.math3.util.ArithmeticUtils;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++@RequestMapping("/api/tickets")
++public class TicketController {
++
++    static final Set<String> SUPPORTED_WORDS = Set.of(
++            "amber", "basalt", "cedar", "cobalt", "delta", "ember", "fjord", "garnet",
++            "harbor", "indigo", "juniper", "kestrel", "lumen", "marble", "nectar", "onyx",
++            "pewter", "quartz", "raven", "sable", "tundra", "umber", "velvet", "willow");
++
++    private static final int TICKET_LENGTH = 16;
++
++    public record TicketResponse(long sum, String ticket) {
++    }
++
++    @PostMapping
++    public TicketResponse create(@RequestBody JsonNode body) {
++        if (body == null || !body.isObject()) {
++            throw new BadRequestException("request body must be a JSON object");
++        }
++        long left = requireLong(body, "left");
++        long right = requireLong(body, "right");
++        long epochMillis = requireLong(body, "epochMillis");
++        String word = requireWord(body);
++
++        long sum;
++        try {
++            sum = ArithmeticUtils.addAndCheck(left, right);
++        } catch (MathArithmeticException e) {
++            throw new SumOverflowException();
++        }
++
++        String hmac = new HmacUtils(HmacAlgorithms.HMAC_SHA_256, word).hmacHex(epochMillis + ":" + sum);
++        return new TicketResponse(sum, hmac.substring(0, TICKET_LENGTH));
++    }
++
++    private static long requireLong(JsonNode body, String field) {
++        JsonNode node = body.get(field);
++        if (node == null || node.isNull()) {
++            throw new BadRequestException("missing field: " + field);
++        }
++        if (!node.isIntegralNumber()) {
++            throw new BadRequestException(field + " must be an integer");
++        }
++        if (!node.canConvertToLong()) {
++            throw new BadRequestException(field + " is outside the signed 64-bit range");
++        }
++        return node.longValue();
++    }
++
++    private static String requireWord(JsonNode body) {
++        JsonNode node = body.get("word");
++        if (node == null || node.isNull()) {
++            throw new BadRequestException("missing field: word");
++        }
++        if (!node.isTextual()) {
++            throw new BadRequestException("word must be a string");
++        }
++        String word = node.textValue().strip().toLowerCase(Locale.ROOT);
++        if (!SUPPORTED_WORDS.contains(word)) {
++            throw new BadRequestException("unsupported word");
++        }
++        return word;
++    }
++
++    @ExceptionHandler(BadRequestException.class)
++    ResponseEntity<Map<String, String>> handleBadRequest(BadRequestException e) {
++        return error(HttpStatus.BAD_REQUEST, e.getMessage());
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    ResponseEntity<Map<String, String>> handleUnreadable(HttpMessageNotReadableException e) {
++        return error(HttpStatus.BAD_REQUEST, "malformed request body");
++    }
++
++    @ExceptionHandler(SumOverflowException.class)
++    ResponseEntity<Map<String, String>> handleOverflow(SumOverflowException e) {
++        return error(HttpStatus.UNPROCESSABLE_ENTITY, "left + right does not fit in a signed 64-bit integer");
++    }
++
++    private static ResponseEntity<Map<String, String>> error(HttpStatus status, String message) {
++        return ResponseEntity.status(status).body(Map.of("error", message));
++    }
++
++    static class BadRequestException extends RuntimeException {
++        BadRequestException(String message) {
++            super(message);
++        }
++    }
++
++    static class SumOverflowException extends RuntimeException {
++    }
++}
+diff --git a/src/test/java/com/harborline/tickets/TicketControllerTests.java b/src/test/java/com/harborline/tickets/TicketControllerTests.java
+new file mode 100644
+index 0000000..d708729
+--- /dev/null
++++ b/src/test/java/com/harborline/tickets/TicketControllerTests.java
+@@ -0,0 +1,93 @@
++package com.harborline.tickets;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultActions;
++
++@WebMvcTest(TicketController.class)
++class TicketControllerTests {
++
++    @Autowired
++    private MockMvc mvc;
++
++    private ResultActions postTicket(String body) throws Exception {
++        return mvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(body));
++    }
++
++    @Test
++    void returnsSumAndTicketMatchingOldSystem() throws Exception {
++        postTicket("{\"left\": 17, \"right\": 25, \"word\": \"cobalt\", \"epochMillis\": 1795752000123}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(42))
++                .andExpect(jsonPath("$.ticket").value("cffad554424fe19d"));
++    }
++
++    @Test
++    void matchesWordIgnoringCaseAndSurroundingWhitespace() throws Exception {
++        postTicket("{\"left\": 17, \"right\": 25, \"word\": \" \\tCoBaLT \", \"epochMillis\": 1795752000123}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.ticket").value("cffad554424fe19d"));
++    }
++
++    @Test
++    void acceptsSignedLongExtremesThatFit() throws Exception {
++        postTicket("{\"left\": 9223372036854775807, \"right\": -9223372036854775808, \"word\": \"amber\", \"epochMillis\": -1}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(-1))
++                .andExpect(jsonPath("$.ticket").isString());
++    }
++
++    @Test
++    void returns422WhenSumOverflows() throws Exception {
++        postTicket("{\"left\": 9223372036854775807, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}")
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @Test
++    void returns422WhenSumUnderflows() throws Exception {
++        postTicket("{\"left\": -9223372036854775808, \"right\": -1, \"word\": \"amber\", \"epochMillis\": 0}")
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {
++            "",
++            "not json",
++            "{\"left\": 1,",
++            "[]",
++            "null",
++            "{\"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"word\": \"amber\"}",
++            "{\"left\": null, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": \"1\", \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1.5, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1.0, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1e2, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": true, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 9223372036854775808, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": -9223372036854775809, \"word\": \"amber\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"word\": \"amber\", \"epochMillis\": 99999999999999999999}",
++            "{\"left\": 1, \"right\": 1, \"word\": 7, \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"word\": \"granite\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"word\": \"\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 1, \"word\": \"am ber\", \"epochMillis\": 0}"
++    })
++    void returns400ForInvalidRequests(String body) throws Exception {
++        postTicket(body)
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").isString());
++    }
++}

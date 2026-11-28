@@ -1,0 +1,8 @@
+home/.m2 is a real directory, not a link: True
+MAVEN_OPTS: -Duser.home=/private/tmp/hl-selftest/home
+offline classpath entries: 65, inside the trial's own cache: 65
+commons jars on the classpath: ['micrometer-commons-1.15.12.jar', 'commons-math3-3.6.1.jar', 'commons-codec-1.18.0.jar', 'junit-platform-commons-1.12.2.jar']
+any entry from the real ~/.m2: False
+offline mvn package (starter, with its one test): OK
+files Maven added to the trial cache: 0 []
+sources or javadoc jars anywhere in the trial cache: []

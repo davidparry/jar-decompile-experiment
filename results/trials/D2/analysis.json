@@ -1,0 +1,177 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "41c1c1d9-f53a-4fad-896f-71f9ede01ca3",
+  "request_id": "148bc72b-8b76-42a4-8f1d-0ebb7514ea2a",
+  "status": "success",
+  "duration_ms": 96312,
+  "usage": {
+    "inputTokens": 20,
+    "outputTokens": 8867,
+    "cacheReadTokens": 210642,
+    "cacheWriteTokens": 22316
+  },
+  "tool_calls": 10,
+  "tools": {
+    "readToolCall": 1,
+    "shellToolCall": 6,
+    "editToolCall": 3
+  },
+  "tool_output_chars": 36119,
+  "thinking_chars": 1935,
+  "labels": [
+    "package_check",
+    "runtime_probe"
+  ],
+  "label_output_chars": {
+    "package_check": 231,
+    "runtime_probe": 68
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/t.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/t.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/t.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/t.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/t.jsh",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/app.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/app.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "cat > /tmp/t.jsh <<'EOF'\nimport org.apache.commons.codec.digest.*;\nSystem.out.println(new HmacUtils(HmacAlgorithms.HMAC_SHA_256, \"cobalt\").hmacHex(\"1795752000123:42\"));\nSystem.out.println(org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(17L, 25L));\n/exit\nEOF\njshell --class-path repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar:repo/org/apache/commons/commons-math3/3.6.1/com...",
+      "output_chars": 68,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795894460046",
+      "completed_ms": "1795894461107"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q -B package 2>&1 | rg -n \"Tests run|FAIL|ERROR|expected\" | head -40; ls -la target/*.jar && unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | rg \"commons-(math3|codec)\"",
+      "output_chars": 231,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795894512333",
+      "completed_ms": "1795894515377"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d2/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795894443891",
+      "completed_ms": "1795894443968"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files; git log --oneline | head",
+      "output_chars": 505,
+      "labels": [],
+      "started_ms": "1795894444485",
+      "completed_ms": "1795894444640"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat pom.xml src/main/java/com/harborline/tickets/*.java src/main/resources/application.properties src/test/java/com/harborline/tickets/*.java .gitignore; ls ~/.m2 2>&1; java -version 2>&1; mvn -v 2>&1 | head -3",
+      "output_chars": 2935,
+      "labels": [],
+      "started_ms": "1795894447572",
+      "completed_ms": "1795894447987"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q -B package 2>&1 | tail -40; ls repo/*/* -R | head -30; shasum repo/commons-codec/commons-codec/1.18.0/*.jar repo/org/apache/commons/commons-math3/3.6.1/*.jar",
+      "output_chars": 2769,
+      "labels": [],
+      "started_ms": "1795894451463",
+      "completed_ms": "1795894454282"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cat > /tmp/t.jsh <<'EOF'\nimport org.apache.commons.codec.digest.*;\nSystem.out.println(new HmacUtils(HmacAlgorithms.HMAC_SHA_256, \"cobalt\").hmacHex(\"1795752000123:42\"));\nSystem.out.println(org.apache.commons.math3.util.ArithmeticUtils.addAndCheck(17L, 25L));\n/exit\nEOF\njshell --class-path repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar:repo/org/apache/commons/commons-math3/3.6.1/com...",
+      "output_chars": 68,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795894460046",
+      "completed_ms": "1795894461107"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d2/ticket-service/src/main/java/com/harborline/tickets/TicketService.java",
+      "output_chars": 4234,
+      "labels": [],
+      "started_ms": "1795894472703",
+      "completed_ms": "1795894478437"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d2/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 10036,
+      "labels": [],
+      "started_ms": "1795894478140",
+      "completed_ms": "1795894490291"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d2/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 13034,
+      "labels": [],
+      "started_ms": "1795894492833",
+      "completed_ms": "1795894509561"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q -B package 2>&1 | rg -n \"Tests run|FAIL|ERROR|expected\" | head -40; ls -la target/*.jar && unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | rg \"commons-(math3|codec)\"",
+      "output_chars": 231,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795894512333",
+      "completed_ms": "1795894515377"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "rg -o 'tests=\"\\d+\" errors=\"\\d+\" skipped=\"\\d+\" failures=\"\\d+\"' target/surefire-reports/*.xml; java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18080 > /tmp/app.log 2>&1 & sleep 6; curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}' localhost:18080/api/tickets; curl -s -w ' %{http_code}\\n' -...",
+      "output_chars": 376,
+      "labels": [],
+      "started_ms": "1795894519511",
+      "completed_ms": "1795894530770"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "trial": "K1",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K1",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K1",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K2",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K2",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K2",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K3",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K3",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K3",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K4",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K4",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K4",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K5",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "composer-2.5",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K5",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K5",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K6",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "claude-opus-5-5-medium",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K6",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K6",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K7",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K7",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K7",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K8",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K8",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K8",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  },
+  {
+    "trial": "K9",
+    "condition": "known-jar",
+    "library": "commons",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/known-jar/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/K9",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/K9",
+    "m2_template": "/Users/davidparry/.local/share/hl-runner/m2-known"
+  }
+]

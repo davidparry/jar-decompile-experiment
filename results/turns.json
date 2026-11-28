@@ -1,0 +1,3776 @@
+[
+  {
+    "trial": "J1",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 233126,
+    "turns": 11,
+    "prompt_tokens_per_turn": 20595,
+    "tool_output_chars": 65079,
+    "categories": {
+      "look": 1,
+      "library": 4,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J2",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 294063,
+    "turns": 10,
+    "prompt_tokens_per_turn": 28529,
+    "tool_output_chars": 43193,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J3",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 259175,
+    "turns": 14,
+    "prompt_tokens_per_turn": 18067,
+    "tool_output_chars": 59471,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 1,
+      "app": 3,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 3,
+        "cause": "library probe",
+        "error": "/tmp/TicketKitProbe.java:8: error: incompatible types: String cannot be converted to boolean"
+      },
+      {
+        "turn": 4,
+        "cause": "library probe",
+        "error": "Exception in thread \"main\" java.lang.IllegalArgumentException: unsupported word: badword"
+      },
+      {
+        "turn": 8,
+        "cause": "own code",
+        "error": "src/test/java/com/harborline/tickets/api/TicketControllerTest.java:[64,38] illegal text block open delimiter sequence, missing line terminator"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J4",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 223309,
+    "turns": 8,
+    "prompt_tokens_per_turn": 26943,
+    "tool_output_chars": 43300,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J5",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 288000,
+    "turns": 15,
+    "prompt_tokens_per_turn": 18689,
+    "tool_output_chars": 89744,
+    "categories": {
+      "look": 1,
+      "library": 7,
+      "docs": 0,
+      "write": 0,
+      "build": 3,
+      "fix": 3,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "fix",
+      "build",
+      "fix",
+      "build",
+      "fix",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 4,
+        "cause": "library probe",
+        "error": "/tmp/T.java:13: error: incompatible types: String cannot be converted to long"
+      },
+      {
+        "turn": 5,
+        "cause": "library probe",
+        "error": "/tmp/T.java:8: error: incompatible types: long cannot be converted to String"
+      },
+      {
+        "turn": 8,
+        "cause": "library probe",
+        "error": "Exception in thread \"main\" java.lang.ArithmeticException: long overflow"
+      },
+      {
+        "turn": 10,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: Status expected:<400> but was:<200>"
+      },
+      {
+        "turn": 12,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.error\" expected:<malformed request body> but was:<unsupported word: 42>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J6",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 199194,
+    "turns": 7,
+    "prompt_tokens_per_turn": 27369,
+    "tool_output_chars": 42888,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J7",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 461930,
+    "turns": 21,
+    "prompt_tokens_per_turn": 21713,
+    "tool_output_chars": 58360,
+    "categories": {
+      "look": 4,
+      "library": 3,
+      "docs": 0,
+      "write": 5,
+      "build": 4,
+      "fix": 0,
+      "app": 4,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "look",
+      "build",
+      "app",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J8",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 212334,
+    "turns": 11,
+    "prompt_tokens_per_turn": 18868,
+    "tool_output_chars": 53734,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 0,
+      "write": 3,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J9",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 340066,
+    "turns": 16,
+    "prompt_tokens_per_turn": 20978,
+    "tool_output_chars": 65040,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 0,
+      "write": 4,
+      "build": 4,
+      "fix": 0,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "app",
+      "look",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J10",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 155794,
+    "turns": 9,
+    "prompt_tokens_per_turn": 16705,
+    "tool_output_chars": 43014,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J11",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 261114,
+    "turns": 9,
+    "prompt_tokens_per_turn": 28201,
+    "tool_output_chars": 38217,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "build",
+      "look",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J12",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 149603,
+    "turns": 9,
+    "prompt_tokens_per_turn": 16014,
+    "tool_output_chars": 39441,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J13",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 226745,
+    "turns": 8,
+    "prompt_tokens_per_turn": 27508,
+    "tool_output_chars": 36470,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp/tkx)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J14",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "jar-only",
+    "tokens": 295322,
+    "turns": 14,
+    "prompt_tokens_per_turn": 20499,
+    "tool_output_chars": 52634,
+    "categories": {
+      "look": 1,
+      "library": 8,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J15",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only",
+    "tokens": 287755,
+    "turns": 10,
+    "prompt_tokens_per_turn": 28006,
+    "tool_output_chars": 57057,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp/tk)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J16",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 319479,
+    "turns": 14,
+    "prompt_tokens_per_turn": 22479,
+    "tool_output_chars": 49026,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J17",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 391006,
+    "turns": 16,
+    "prompt_tokens_per_turn": 24029,
+    "tool_output_chars": 64003,
+    "categories": {
+      "look": 3,
+      "library": 3,
+      "docs": 0,
+      "write": 3,
+      "build": 3,
+      "fix": 0,
+      "app": 3,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "build",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J18",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only",
+    "tokens": 353650,
+    "turns": 16,
+    "prompt_tokens_per_turn": 21797,
+    "tool_output_chars": 69800,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 0,
+      "write": 4,
+      "build": 3,
+      "fix": 0,
+      "app": 3,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "look",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S1",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 188878,
+    "turns": 10,
+    "prompt_tokens_per_turn": 18255,
+    "tool_output_chars": 53314,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 4,
+        "cause": "library probe",
+        "error": "/tmp/TicketKitTest2.java:1: error: package com.harborline.ticketkit does not exist"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S2",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 266138,
+    "turns": 9,
+    "prompt_tokens_per_turn": 28581,
+    "tool_output_chars": 64986,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S3",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 185313,
+    "turns": 10,
+    "prompt_tokens_per_turn": 17864,
+    "tool_output_chars": 43617,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S4",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 258160,
+    "turns": 9,
+    "prompt_tokens_per_turn": 27878,
+    "tool_output_chars": 41929,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S5",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 255379,
+    "turns": 11,
+    "prompt_tokens_per_turn": 22569,
+    "tool_output_chars": 113896,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 1,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "build",
+      "library",
+      "write",
+      "library",
+      "fix",
+      "app",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 4,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" Expected: is \"juniper~delta:p3lxpxf7\" but: was \"harbor~harbor:nkfihzfw\""
+      },
+      {
+        "turn": 7,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" Expected: is \"raven~umber:oexuoypu\" but: was \"delta~amber:k64u6p1z\""
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S6",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 260137,
+    "turns": 9,
+    "prompt_tokens_per_turn": 28056,
+    "tool_output_chars": 42909,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S7",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 208063,
+    "turns": 11,
+    "prompt_tokens_per_turn": 18456,
+    "tool_output_chars": 41525,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 0,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "build",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app",
+      "look",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S8",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 312783,
+    "turns": 15,
+    "prompt_tokens_per_turn": 20510,
+    "tool_output_chars": 40191,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 3,
+      "fix": 0,
+      "app": 4,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "look",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S9",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 332630,
+    "turns": 16,
+    "prompt_tokens_per_turn": 20453,
+    "tool_output_chars": 41201,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 0,
+      "write": 4,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "look",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S10",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 252492,
+    "turns": 11,
+    "prompt_tokens_per_turn": 22232,
+    "tool_output_chars": 109290,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "build",
+      "library",
+      "build",
+      "fix",
+      "look",
+      "write"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<juniper~delta:p3lxpxf7> but was:<harbor~harbor:nkfihzfw>"
+      },
+      {
+        "turn": 7,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<juniper~delta:p3lxpxf7> but was:<delta~amber:k64u6p1z>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S11",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 263018,
+    "turns": 9,
+    "prompt_tokens_per_turn": 28328,
+    "tool_output_chars": 43818,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S12",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 285002,
+    "turns": 12,
+    "prompt_tokens_per_turn": 23087,
+    "tool_output_chars": 81472,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 4,
+        "cause": "library probe",
+        "error": "no POM in this directory (ticket-kit-src)"
+      },
+      {
+        "turn": 8,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: Status expected:<400> but was:<200>"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S13",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 257854,
+    "turns": 9,
+    "prompt_tokens_per_turn": 27809,
+    "tool_output_chars": 43018,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S14",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "source",
+    "tokens": 186916,
+    "turns": 10,
+    "prompt_tokens_per_turn": 18089,
+    "tool_output_chars": 61543,
+    "categories": {
+      "look": 1,
+      "library": 4,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "Spring or Jackson API",
+        "error": "src/main/java/com/harborline/tickets/api/TicketRequestParser.java:[26,37] cannot find symbol symbol: method isNaN() location: variable node of type com.fasterxml.jackson.databind.JsonNode"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S15",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "source",
+    "tokens": 229508,
+    "turns": 8,
+    "prompt_tokens_per_turn": 27662,
+    "tool_output_chars": 44992,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S16",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 331182,
+    "turns": 16,
+    "prompt_tokens_per_turn": 20431,
+    "tool_output_chars": 53104,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 1,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [
+      {
+        "turn": 6,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[10,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S17",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 240918,
+    "turns": 12,
+    "prompt_tokens_per_turn": 19694,
+    "tool_output_chars": 51066,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 1,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [
+      {
+        "turn": 6,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[8,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S18",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "source",
+    "tokens": 194185,
+    "turns": 10,
+    "prompt_tokens_per_turn": 19047,
+    "tool_output_chars": 31209,
+    "categories": {
+      "look": 1,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 3,
+      "fix": 0,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K1",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 263742,
+    "turns": 13,
+    "prompt_tokens_per_turn": 19733,
+    "tool_output_chars": 103579,
+    "categories": {
+      "look": 2,
+      "library": 4,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 2,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "library",
+      "fix",
+      "write",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "Spring or Jackson API",
+        "error": "src/main/java/com/harborline/tickets/json/StrictLongDeserializer.java:[25,26] cannot find symbol symbol: method mappingException(java.lang.Class<java.lang.Long>) location: variable context of type com.fasterxml.jackson.databind.DeserializationContext"
+      },
+      {
+        "turn": 9,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" Expected: is \"e7f6c011776e8db7\" but: was \"18a7370e31e149ff\""
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K2",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 217526,
+    "turns": 8,
+    "prompt_tokens_per_turn": 25828,
+    "tool_output_chars": 42876,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "checksum",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K3",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 228886,
+    "turns": 12,
+    "prompt_tokens_per_turn": 18533,
+    "tool_output_chars": 67671,
+    "categories": {
+      "look": 2,
+      "library": 4,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 8,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: Status expected:<400> but was:<200>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K4",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 274218,
+    "turns": 10,
+    "prompt_tokens_per_turn": 26463,
+    "tool_output_chars": 54249,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (repo)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K5",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 187951,
+    "turns": 10,
+    "prompt_tokens_per_turn": 18215,
+    "tool_output_chars": 53904,
+    "categories": {
+      "look": 2,
+      "library": 4,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 3,
+        "cause": "library probe",
+        "error": "/tmp/VerifyTicket.java:7: error: cannot find symbol symbol: method addAndCheck(int,int) location: class MathUtils"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K6",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 239075,
+    "turns": 9,
+    "prompt_tokens_per_turn": 25534,
+    "tool_output_chars": 64906,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K7",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 616463,
+    "turns": 18,
+    "prompt_tokens_per_turn": 33956,
+    "tool_output_chars": 66966,
+    "categories": {
+      "look": 3,
+      "library": 0,
+      "docs": 0,
+      "write": 3,
+      "build": 4,
+      "fix": 1,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "build",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "build",
+      "look",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "library call",
+        "error": "src/main/java/com/harborline/tickets/TicketController.java:[38,28] cannot find symbol symbol: method addAndCheck(long,long) location: class org.apache.commons.math3.util.MathUtils"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K8",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 266818,
+    "turns": 13,
+    "prompt_tokens_per_turn": 20124,
+    "tool_output_chars": 38200,
+    "categories": {
+      "look": 3,
+      "library": 0,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 0,
+      "app": 4,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K9",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 434926,
+    "turns": 19,
+    "prompt_tokens_per_turn": 22592,
+    "tool_output_chars": 88808,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 0,
+      "write": 4,
+      "build": 4,
+      "fix": 1,
+      "app": 5,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look",
+      "write",
+      "build",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[8,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K10",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 206679,
+    "turns": 11,
+    "prompt_tokens_per_turn": 18200,
+    "tool_output_chars": 125713,
+    "categories": {
+      "look": 2,
+      "library": 4,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "fix"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "library probe",
+        "error": "/tmp/VerifyTicket.java:6: error: no suitable method found for hmacSha256Hex(byte[],String)"
+      },
+      {
+        "turn": 9,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" Expected: is \"8e20f4cf5c1f9bf3\" but: was \"cde4b48fd11a56b7\""
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K11",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 228029,
+    "turns": 9,
+    "prompt_tokens_per_turn": 24616,
+    "tool_output_chars": 35293,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "checksum",
+      "checksum",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K12",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 319613,
+    "turns": 16,
+    "prompt_tokens_per_turn": 19537,
+    "tool_output_chars": 108837,
+    "categories": {
+      "look": 2,
+      "library": 5,
+      "docs": 0,
+      "write": 2,
+      "build": 3,
+      "fix": 2,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "app",
+      "library",
+      "fix",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "write",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "own code",
+        "error": "Caused by: java.lang.ClassNotFoundException: HmacTest"
+      },
+      {
+        "turn": 11,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<be686050fbdb71d6> but was:<cde4b48fd11a56b7>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K13",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 312836,
+    "turns": 11,
+    "prompt_tokens_per_turn": 27473,
+    "tool_output_chars": 59743,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 1,
+      "fix": 0,
+      "app": 2,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K14",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar",
+    "tokens": 137674,
+    "turns": 8,
+    "prompt_tokens_per_turn": 16465,
+    "tool_output_chars": 45640,
+    "categories": {
+      "look": 2,
+      "library": 3,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K15",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar",
+    "tokens": 239857,
+    "turns": 9,
+    "prompt_tokens_per_turn": 25738,
+    "tool_output_chars": 35832,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "K16",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 327762,
+    "turns": 16,
+    "prompt_tokens_per_turn": 20185,
+    "tool_output_chars": 58550,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 3,
+      "fix": 1,
+      "app": 5,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[8,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K17",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 365242,
+    "turns": 16,
+    "prompt_tokens_per_turn": 22506,
+    "tool_output_chars": 51504,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 0,
+      "app": 5,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "K18",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar",
+    "tokens": 182074,
+    "turns": 11,
+    "prompt_tokens_per_turn": 16129,
+    "tool_output_chars": 41994,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 0,
+      "write": 4,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D1",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 162426,
+    "turns": 9,
+    "prompt_tokens_per_turn": 17403,
+    "tool_output_chars": 47528,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D2",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 241845,
+    "turns": 9,
+    "prompt_tokens_per_turn": 25886,
+    "tool_output_chars": 36119,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "build",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D3",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 281443,
+    "turns": 14,
+    "prompt_tokens_per_turn": 19666,
+    "tool_output_chars": 75581,
+    "categories": {
+      "look": 2,
+      "library": 6,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 11,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<363f919cdb4d0412> but was:<dcff39582e697938>"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D4",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 238130,
+    "turns": 9,
+    "prompt_tokens_per_turn": 25496,
+    "tool_output_chars": 63906,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D5",
+    "round": 1,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 132602,
+    "turns": 8,
+    "prompt_tokens_per_turn": 15918,
+    "tool_output_chars": 38964,
+    "categories": {
+      "look": 2,
+      "library": 3,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D6",
+    "round": 1,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 186373,
+    "turns": 7,
+    "prompt_tokens_per_turn": 25514,
+    "tool_output_chars": 36744,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D7",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 231319,
+    "turns": 13,
+    "prompt_tokens_per_turn": 17387,
+    "tool_output_chars": 53145,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "look"
+    ],
+    "failures": [
+      {
+        "turn": 8,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[10,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D8",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 480016,
+    "turns": 21,
+    "prompt_tokens_per_turn": 22602,
+    "tool_output_chars": 69617,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 3,
+      "write": 3,
+      "build": 2,
+      "fix": 1,
+      "app": 7,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "docs",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [
+      {
+        "turn": 10,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[8,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D9",
+    "round": 1,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 263791,
+    "turns": 13,
+    "prompt_tokens_per_turn": 19920,
+    "tool_output_chars": 49234,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 4,
+      "build": 3,
+      "fix": 0,
+      "app": 2,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D10",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 220976,
+    "turns": 12,
+    "prompt_tokens_per_turn": 17877,
+    "tool_output_chars": 76786,
+    "categories": {
+      "look": 2,
+      "library": 7,
+      "docs": 0,
+      "write": 1,
+      "build": 0,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "library",
+      "fix"
+    ],
+    "failures": [
+      {
+        "turn": 10,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<569d79ee8f5929eb> but was:<cde4b48fd11a56b7>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D11",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 239999,
+    "turns": 9,
+    "prompt_tokens_per_turn": 25820,
+    "tool_output_chars": 34731,
+    "categories": {
+      "look": 2,
+      "library": 0,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 2
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D12",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 160133,
+    "turns": 9,
+    "prompt_tokens_per_turn": 17160,
+    "tool_output_chars": 59139,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 2,
+      "build": 2,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D13",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 231734,
+    "turns": 9,
+    "prompt_tokens_per_turn": 24933,
+    "tool_output_chars": 31782,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D14",
+    "round": 2,
+    "model": "Composer 2.5",
+    "condition": "known-jar-context7",
+    "tokens": 186890,
+    "turns": 10,
+    "prompt_tokens_per_turn": 18022,
+    "tool_output_chars": 65607,
+    "categories": {
+      "look": 2,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D15",
+    "round": 2,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-context7",
+    "tokens": 282110,
+    "turns": 10,
+    "prompt_tokens_per_turn": 27138,
+    "tool_output_chars": 63237,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D16",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 573775,
+    "turns": 21,
+    "prompt_tokens_per_turn": 27024,
+    "tool_output_chars": 101392,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 2,
+      "write": 4,
+      "build": 4,
+      "fix": 1,
+      "app": 5,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look",
+      "write",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 9,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[16,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D17",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 380478,
+    "turns": 18,
+    "prompt_tokens_per_turn": 20885,
+    "tool_output_chars": 78824,
+    "categories": {
+      "look": 3,
+      "library": 0,
+      "docs": 0,
+      "write": 5,
+      "build": 5,
+      "fix": 0,
+      "app": 4,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "look",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D18",
+    "round": 2,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-context7",
+    "tokens": 474333,
+    "turns": 19,
+    "prompt_tokens_per_turn": 24629,
+    "tool_output_chars": 82934,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 3,
+      "write": 4,
+      "build": 3,
+      "fix": 0,
+      "app": 4,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "docs",
+      "library",
+      "write",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J19",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "jar-only-docs",
+    "tokens": 179443,
+    "turns": 10,
+    "prompt_tokens_per_turn": 17418,
+    "tool_output_chars": 65231,
+    "categories": {
+      "look": 1,
+      "library": 6,
+      "docs": 0,
+      "write": 1,
+      "build": 0,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "library",
+      "fix"
+    ],
+    "failures": [
+      {
+        "turn": 8,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<juniper~delta:66fxnolw> but was:<pewter~cobalt:k02a8iwh>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J20",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only-docs",
+    "tokens": 229984,
+    "turns": 8,
+    "prompt_tokens_per_turn": 27862,
+    "tool_output_chars": 37804,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp/tkx)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J21",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "jar-only-docs",
+    "tokens": 156119,
+    "turns": 9,
+    "prompt_tokens_per_turn": 16724,
+    "tool_output_chars": 65731,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 1,
+      "write": 1,
+      "build": 1,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "docs",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix"
+    ],
+    "failures": [
+      {
+        "turn": 7,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" Expected: is \"willow~willow:6x64h79y\" but: was \"cedar~umber:ofmj3pft\""
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J22",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only-docs",
+    "tokens": 230492,
+    "turns": 8,
+    "prompt_tokens_per_turn": 27867,
+    "tool_output_chars": 38912,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J23",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "jar-only-docs",
+    "tokens": 175220,
+    "turns": 10,
+    "prompt_tokens_per_turn": 16991,
+    "tool_output_chars": 41892,
+    "categories": {
+      "look": 1,
+      "library": 5,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J24",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "jar-only-docs",
+    "tokens": 235330,
+    "turns": 8,
+    "prompt_tokens_per_turn": 28435,
+    "tool_output_chars": 44860,
+    "categories": {
+      "look": 1,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 5,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp/tkx)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "J25",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only-docs",
+    "tokens": 772509,
+    "turns": 28,
+    "prompt_tokens_per_turn": 27340,
+    "tool_output_chars": 94161,
+    "categories": {
+      "look": 3,
+      "library": 2,
+      "docs": 3,
+      "write": 6,
+      "build": 7,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "docs",
+      "docs",
+      "docs",
+      "write",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "write",
+      "build",
+      "build",
+      "app",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J26",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only-docs",
+    "tokens": 428184,
+    "turns": 16,
+    "prompt_tokens_per_turn": 26418,
+    "tool_output_chars": 75740,
+    "categories": {
+      "look": 3,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "J27",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "jar-only-docs",
+    "tokens": 312591,
+    "turns": 13,
+    "prompt_tokens_per_turn": 23748,
+    "tool_output_chars": 49105,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "library",
+      "write",
+      "library",
+      "library",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S19",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "source-docs",
+    "tokens": 173836,
+    "turns": 9,
+    "prompt_tokens_per_turn": 18625,
+    "tool_output_chars": 232027,
+    "categories": {
+      "look": 1,
+      "library": 4,
+      "docs": 0,
+      "write": 1,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S20",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "source-docs",
+    "tokens": 266775,
+    "turns": 9,
+    "prompt_tokens_per_turn": 28719,
+    "tool_output_chars": 45802,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S21",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "source-docs",
+    "tokens": 201704,
+    "turns": 11,
+    "prompt_tokens_per_turn": 17788,
+    "tool_output_chars": 46287,
+    "categories": {
+      "look": 1,
+      "library": 4,
+      "docs": 0,
+      "write": 3,
+      "build": 2,
+      "fix": 0,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "build",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S22",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "source-docs",
+    "tokens": 270738,
+    "turns": 9,
+    "prompt_tokens_per_turn": 29073,
+    "tool_output_chars": 48484,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S23",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "source-docs",
+    "tokens": 260121,
+    "turns": 14,
+    "prompt_tokens_per_turn": 18115,
+    "tool_output_chars": 56164,
+    "categories": {
+      "look": 1,
+      "library": 7,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "fix",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "library",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 3,
+        "cause": "library probe",
+        "error": "Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.7.0:java (default-cli) on project ticket-service: An exception occurred while executing the Java class. The specified mainClass doesn't contain a main method with appropriate signature.: No suitable "
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S24",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "source-docs",
+    "tokens": 255852,
+    "turns": 9,
+    "prompt_tokens_per_turn": 27561,
+    "tool_output_chars": 39191,
+    "categories": {
+      "look": 1,
+      "library": 3,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "S25",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "source-docs",
+    "tokens": 269231,
+    "turns": 12,
+    "prompt_tokens_per_turn": 22093,
+    "tool_output_chars": 49229,
+    "categories": {
+      "look": 1,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S26",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "source-docs",
+    "tokens": 422564,
+    "turns": 18,
+    "prompt_tokens_per_turn": 23189,
+    "tool_output_chars": 64482,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 3,
+      "write": 3,
+      "build": 3,
+      "fix": 0,
+      "app": 5,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "docs",
+      "docs",
+      "docs",
+      "write",
+      "write",
+      "write",
+      "build",
+      "build",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "S27",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "source-docs",
+    "tokens": 259393,
+    "turns": 13,
+    "prompt_tokens_per_turn": 19621,
+    "tool_output_chars": 80123,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 4,
+      "build": 3,
+      "fix": 1,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "write",
+      "build",
+      "app",
+      "look"
+    ],
+    "failures": [
+      {
+        "turn": 6,
+        "cause": "Spring or Jackson API",
+        "error": "src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java:[6,58] package org.springframework.boot.webmvc.test.autoconfigure does not exist"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D19",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "known-jar-docs",
+    "tokens": 613984,
+    "turns": 24,
+    "prompt_tokens_per_turn": 25180,
+    "tool_output_chars": 160073,
+    "categories": {
+      "look": 3,
+      "library": 5,
+      "docs": 0,
+      "write": 5,
+      "build": 9,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "library",
+      "library",
+      "write",
+      "write",
+      "build",
+      "fix",
+      "build",
+      "build",
+      "build",
+      "build",
+      "build",
+      "build",
+      "library",
+      "write",
+      "build",
+      "write",
+      "build",
+      "look",
+      "write"
+    ],
+    "failures": [
+      {
+        "turn": 9,
+        "cause": "Spring or Jackson API",
+        "error": "java.lang.AssertionError: JSON path \"$.error\" expected:<Missing or invalid field: epochMillis> but was:<Malformed request body>"
+      },
+      {
+        "turn": 16,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.error\" expected:<Missing or invalid field: epochMillis> but was:<Malformed request body>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D20",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-docs",
+    "tokens": 356526,
+    "turns": 13,
+    "prompt_tokens_per_turn": 26724,
+    "tool_output_chars": 34132,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 2,
+      "build": 3,
+      "fix": 0,
+      "app": 1,
+      "checksum": 3
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "build",
+      "library",
+      "write",
+      "checksum",
+      "checksum",
+      "write",
+      "build",
+      "build",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 10,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (repo)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D21",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "known-jar-docs",
+    "tokens": 243228,
+    "turns": 13,
+    "prompt_tokens_per_turn": 18254,
+    "tool_output_chars": 74372,
+    "categories": {
+      "look": 3,
+      "library": 4,
+      "docs": 2,
+      "write": 2,
+      "build": 0,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "library",
+      "library",
+      "library",
+      "write",
+      "library",
+      "fix",
+      "look",
+      "write"
+    ],
+    "failures": [
+      {
+        "turn": 9,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<8b389f4c3a5e6f1a> but was:<cde4b48fd11a56b7>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D22",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-docs",
+    "tokens": 312776,
+    "turns": 11,
+    "prompt_tokens_per_turn": 27438,
+    "tool_output_chars": 54627,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 3,
+      "build": 3,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "build",
+      "library",
+      "write",
+      "write",
+      "build",
+      "app",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D23",
+    "round": 3,
+    "model": "Composer 2.5",
+    "condition": "known-jar-docs",
+    "tokens": 167761,
+    "turns": 9,
+    "prompt_tokens_per_turn": 18061,
+    "tool_output_chars": 73892,
+    "categories": {
+      "look": 2,
+      "library": 2,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 1,
+      "app": 0,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "library",
+      "write",
+      "build",
+      "fix",
+      "build"
+    ],
+    "failures": [
+      {
+        "turn": 6,
+        "cause": "test assertion",
+        "error": "java.lang.AssertionError: JSON path \"$.ticket\" expected:<5df6b8cde3ec2193> but was:<cde4b48fd11a56b7>"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D24",
+    "round": 3,
+    "model": "Claude Opus 5.5",
+    "condition": "known-jar-docs",
+    "tokens": 266983,
+    "turns": 10,
+    "prompt_tokens_per_turn": 25915,
+    "tool_output_chars": 29237,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 1,
+      "build": 2,
+      "fix": 0,
+      "app": 2,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "checksum",
+      "library",
+      "write",
+      "build",
+      "build",
+      "app",
+      "app"
+    ],
+    "failures": [
+      {
+        "turn": 6,
+        "cause": "wrong directory",
+        "error": "no POM in this directory (/private/tmp)"
+      }
+    ],
+    "late_background_notice": false
+  },
+  {
+    "trial": "D25",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-docs",
+    "tokens": 440082,
+    "turns": 19,
+    "prompt_tokens_per_turn": 22877,
+    "tool_output_chars": 57536,
+    "categories": {
+      "look": 3,
+      "library": 1,
+      "docs": 3,
+      "write": 2,
+      "build": 1,
+      "fix": 0,
+      "app": 7,
+      "checksum": 1
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "docs",
+      "library",
+      "checksum",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "look"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D26",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-docs",
+    "tokens": 537694,
+    "turns": 19,
+    "prompt_tokens_per_turn": 28013,
+    "tool_output_chars": 120434,
+    "categories": {
+      "look": 4,
+      "library": 0,
+      "docs": 4,
+      "write": 3,
+      "build": 1,
+      "fix": 0,
+      "app": 6,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "docs",
+      "docs",
+      "docs",
+      "docs",
+      "look",
+      "look",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app",
+      "app"
+    ],
+    "failures": [],
+    "late_background_notice": true
+  },
+  {
+    "trial": "D27",
+    "round": 3,
+    "model": "GPT-5.6 Sol",
+    "condition": "known-jar-docs",
+    "tokens": 229450,
+    "turns": 12,
+    "prompt_tokens_per_turn": 18733,
+    "tool_output_chars": 60525,
+    "categories": {
+      "look": 2,
+      "library": 1,
+      "docs": 0,
+      "write": 5,
+      "build": 2,
+      "fix": 0,
+      "app": 1,
+      "checksum": 0
+    },
+    "sequence": [
+      "look",
+      "look",
+      "library",
+      "write",
+      "write",
+      "write",
+      "build",
+      "app",
+      "write",
+      "write",
+      "build"
+    ],
+    "failures": [],
+    "late_background_notice": false
+  }
+]

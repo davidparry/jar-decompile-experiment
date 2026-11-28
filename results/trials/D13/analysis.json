@@ -1,0 +1,174 @@
+{
+  "model": "Claude Opus 5.5 300K Medium",
+  "session_id": "48eb9233-3b6a-49cf-b464-c8f6064791fb",
+  "request_id": "57b9ed4a-b765-4cea-9d81-4de9a6fbddf1",
+  "status": "success",
+  "duration_ms": 69604,
+  "usage": {
+    "inputTokens": 20,
+    "outputTokens": 7337,
+    "cacheReadTokens": 202711,
+    "cacheWriteTokens": 21666
+  },
+  "tool_calls": 13,
+  "tools": {
+    "readToolCall": 6,
+    "shellToolCall": 5,
+    "editToolCall": 2
+  },
+  "tool_output_chars": 31782,
+  "thinking_chars": 2157,
+  "labels": [
+    "package_check"
+  ],
+  "label_output_chars": {
+    "package_check": 5117
+  },
+  "outside_workspace": [
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    },
+    {
+      "tool": "shellToolCall",
+      "path": "/tmp/ts.log",
+      "sensitive": false
+    }
+  ],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "for j in $(find repo -name '*.jar'); do echo \"== $j\"; unzip -l $j | grep -E 'HmacUtils|ArithmeticUtils|MANIFEST' ; done; mvn -q -o dependency:resolve 2>&1 | tail -5",
+      "output_chars": 401,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795903943467",
+      "completed_ms": "1795903944834"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q package 2>&1 | tail -40; ls -la target/*.jar && unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E 'commons-(math3|codec)'",
+      "output_chars": 4716,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795903983154",
+      "completed_ms": "1795903986355"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795903932816",
+      "completed_ms": "1795903932891"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git ls-files",
+      "output_chars": 474,
+      "labels": [],
+      "started_ms": "1795903933258",
+      "completed_ms": "1795903933428"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/pom.xml",
+      "output_chars": 1886,
+      "labels": [],
+      "started_ms": "1795903934977",
+      "completed_ms": "1795903935033"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795903935536",
+      "completed_ms": "1795903935590"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795903936089",
+      "completed_ms": "1795903936140"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795903936653",
+      "completed_ms": "1795903936750"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/.gitignore",
+      "output_chars": 40,
+      "labels": [],
+      "started_ms": "1795903936891",
+      "completed_ms": "1795903936946"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "printf '1795752000123:42' | openssl dgst -sha256 -hmac cobalt; java -version 2>&1 | head -1; mvn -v 2>&1 | head -1; shasum repo/*/*/*/*.jar repo/*/*/*/*/*.jar 2>/dev/null",
+      "output_chars": 830,
+      "labels": [],
+      "started_ms": "1795903940351",
+      "completed_ms": "1795903940726"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "for j in $(find repo -name '*.jar'); do echo \"== $j\"; unzip -l $j | grep -E 'HmacUtils|ArithmeticUtils|MANIFEST' ; done; mvn -q -o dependency:resolve 2>&1 | tail -5",
+      "output_chars": 401,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795903943467",
+      "completed_ms": "1795903944834"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 9666,
+      "labels": [],
+      "started_ms": "1795903953406",
+      "completed_ms": "1795903964870"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d13/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 10751,
+      "labels": [],
+      "started_ms": "1795903966595",
+      "completed_ms": "1795903979997"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn -q package 2>&1 | tail -40; ls -la target/*.jar && unzip -l target/ticket-service-0.0.1-SNAPSHOT.jar | grep -E 'commons-(math3|codec)'",
+      "output_chars": 4716,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795903983154",
+      "completed_ms": "1795903986355"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "grep -h 'Tests run' target/surefire-reports/*.txt; java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=18089 >/tmp/ts.log 2>&1 & PID=$!; for i in $(seq 1 30); do curl -s localhost:18089 >/dev/null && break; sleep 0.5; done\nc(){ curl -s -w ' %{http_code}\\n' -H 'Content-Type: application/json' -d \"$1\" localhost:18089/api/tickets; }\nc '{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epoch...",
+      "output_chars": 479,
+      "labels": [],
+      "started_ms": "1795903990516",
+      "completed_ms": "1795903993827"
+    }
+  ]
+}

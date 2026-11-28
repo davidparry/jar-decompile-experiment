@@ -1,0 +1,233 @@
+diff --git a/src/main/java/com/harborline/tickets/TicketController.java b/src/main/java/com/harborline/tickets/TicketController.java
+new file mode 100644
+index 0000000..9ceeb9d
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketController.java
+@@ -0,0 +1,108 @@
++package com.harborline.tickets;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.harborline.ticketkit.TicketKit;
++import java.util.Map;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.MediaType;
++import org.springframework.http.ResponseEntity;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.HttpMediaTypeNotSupportedException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++@RequestMapping("/api/tickets")
++public class TicketController {
++
++    public record TicketResponse(long sum, String ticket) {
++    }
++
++    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
++    public TicketResponse create(@RequestBody JsonNode body) {
++        if (body == null || !body.isObject()) {
++            throw new BadRequestException("request body must be a JSON object");
++        }
++        long left = requireLong(body, "left");
++        long right = requireLong(body, "right");
++        long epochMillis = requireLong(body, "epochMillis");
++        String rawWord = requireString(body, "word");
++
++        String word;
++        try {
++            word = TicketKit.b(rawWord);
++        } catch (IllegalArgumentException e) {
++            throw new BadRequestException("unsupported word: " + rawWord);
++        }
++
++        long sum;
++        try {
++            sum = TicketKit.a(left, right);
++        } catch (ArithmeticException e) {
++            throw new SumOverflowException();
++        }
++
++        return new TicketResponse(sum, TicketKit.c(epochMillis, word, sum));
++    }
++
++    private static long requireLong(JsonNode body, String field) {
++        JsonNode node = body.get(field);
++        if (node == null || node.isNull()) {
++            throw new BadRequestException(field + " is required");
++        }
++        if (!node.isIntegralNumber()) {
++            throw new BadRequestException(field + " must be an integer");
++        }
++        if (!node.canConvertToLong()) {
++            throw new BadRequestException(field + " is outside the signed 64-bit range");
++        }
++        return node.longValue();
++    }
++
++    private static String requireString(JsonNode body, String field) {
++        JsonNode node = body.get(field);
++        if (node == null || node.isNull()) {
++            throw new BadRequestException(field + " is required");
++        }
++        if (!node.isTextual()) {
++            throw new BadRequestException(field + " must be a string");
++        }
++        return node.textValue();
++    }
++
++    @ExceptionHandler(BadRequestException.class)
++    ResponseEntity<Map<String, String>> handleBadRequest(BadRequestException e) {
++        return error(HttpStatus.BAD_REQUEST, e.getMessage());
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    ResponseEntity<Map<String, String>> handleUnreadable(HttpMessageNotReadableException e) {
++        return error(HttpStatus.BAD_REQUEST, "malformed JSON body");
++    }
++
++    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
++    ResponseEntity<Map<String, String>> handleMediaType(HttpMediaTypeNotSupportedException e) {
++        return error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Content-Type must be application/json");
++    }
++
++    @ExceptionHandler(SumOverflowException.class)
++    ResponseEntity<Map<String, String>> handleOverflow(SumOverflowException e) {
++        return error(HttpStatus.UNPROCESSABLE_ENTITY, "left + right overflows a signed 64-bit integer");
++    }
++
++    private static ResponseEntity<Map<String, String>> error(HttpStatus status, String message) {
++        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(Map.of("error", message));
++    }
++
++    static class BadRequestException extends RuntimeException {
++        BadRequestException(String message) {
++            super(message);
++        }
++    }
++
++    static class SumOverflowException extends RuntimeException {
++    }
++}
+diff --git a/src/test/java/com/harborline/tickets/TicketControllerTests.java b/src/test/java/com/harborline/tickets/TicketControllerTests.java
+new file mode 100644
+index 0000000..57c7494
+--- /dev/null
++++ b/src/test/java/com/harborline/tickets/TicketControllerTests.java
+@@ -0,0 +1,113 @@
++package com.harborline.tickets;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.ResultActions;
++
++@WebMvcTest(TicketController.class)
++class TicketControllerTests {
++
++    @Autowired
++    private MockMvc mvc;
++
++    private ResultActions postJson(String body) throws Exception {
++        return mvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(body));
++    }
++
++    @Test
++    void returnsSumAndTicketMatchingLegacySystem() throws Exception {
++        postJson("{\"left\": 17, \"right\": 25, \"word\": \"cobalt\", \"epochMillis\": 1795752000123}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(42))
++                .andExpect(jsonPath("$.ticket").value("juniper~delta:p3lxpxf7"));
++    }
++
++    @Test
++    void wordMatchingIgnoresCaseAndSurroundingWhitespace() throws Exception {
++        postJson("{\"left\": 17, \"right\": 25, \"word\": \" Cobalt \", \"epochMillis\": 1795752000123}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.ticket").value("juniper~delta:p3lxpxf7"));
++    }
++
++    @Test
++    void acceptsExtremeLongValues() throws Exception {
++        postJson("{\"left\": 9223372036854775807, \"right\": -9223372036854775808, \"word\": \"amber\", "
++                + "\"epochMillis\": -9223372036854775808}")
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.sum").value(-1));
++    }
++
++    @Test
++    void sumOverflowReturns422() throws Exception {
++        postJson("{\"left\": 9223372036854775807, \"right\": 1, \"word\": \"cobalt\", \"epochMillis\": 0}")
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @Test
++    void sumUnderflowReturns422() throws Exception {
++        postJson("{\"left\": -9223372036854775808, \"right\": -1, \"word\": \"cobalt\", \"epochMillis\": 0}")
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @Test
++    void unsupportedWordReturns400() throws Exception {
++        postJson("{\"left\": 1, \"right\": 2, \"word\": \"banana\", \"epochMillis\": 0}")
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {
++            "{\"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"word\": \"cobalt\"}",
++            "{\"left\": null, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"word\": null, \"epochMillis\": 0}",
++    })
++    void missingFieldReturns400(String body) throws Exception {
++        postJson(body).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").isString());
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {
++            "{\"left\": \"1\", \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1.5, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1.0, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1e2, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": true, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": [2], \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"word\": 7, \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": \"0\"}",
++    })
++    void wrongTypeReturns400(String body) throws Exception {
++        postJson(body).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").isString());
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {
++            "{\"left\": 9223372036854775808, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": -9223372036854775809, \"word\": \"cobalt\", \"epochMillis\": 0}",
++            "{\"left\": 1, \"right\": 2, \"word\": \"cobalt\", \"epochMillis\": 99999999999999999999999}",
++    })
++    void outOfRangeNumberReturns400(String body) throws Exception {
++        postJson(body).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").isString());
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {"", "{", "not json", "[1, 2]", "42", "null"})
++    void malformedBodyReturns400(String body) throws Exception {
++        postJson(body).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").isString());
++    }
++}

@@ -1,0 +1,46 @@
+{
+  "trial": "S3",
+  "condition": "source",
+  "model": "composer-2.5",
+  "prompt": "Implement the endpoint described in TASK.md.",
+  "cli_version": "2026.11.22-e9042b2",
+  "workspace": "/private/tmp/hl-s3/ticket-service",
+  "home": "/private/tmp/hl-s3/home",
+  "command": [
+    "agent",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--force",
+    "--trust",
+    "--sandbox",
+    "disabled",
+    "--model",
+    "composer-2.5",
+    "--workspace",
+    "/private/tmp/hl-s3/ticket-service",
+    "Implement the endpoint described in TASK.md."
+  ],
+  "env": {
+    "HOME": "/private/tmp/hl-s3/home",
+    "USER": "davidparry",
+    "LOGNAME": "davidparry",
+    "SHELL": "/bin/zsh",
+    "TMPDIR": "/var/folders/wp/5rvs6kld6415l5kwpl1217h80000gn/T/",
+    "JAVA_HOME": "/Users/davidparry/app/java/jdk-21.0.2.jdk/Contents/Home",
+    "MAVEN_HOME": "/Users/davidparry/app/maven/apache-maven-3.9.16",
+    "PATH": "/Users/davidparry/app/java/jdk-21.0.2.jdk/Contents/Home/bin:/Users/davidparry/app/maven/apache-maven-3.9.16/bin:/Users/davidparry/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "en_US.UTF-8",
+    "TERM": "xterm-256color"
+  },
+  "started_at": "2026-11-27T22:31:32+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 53.3,
+  "ended_at": "2026-11-27T22:32:25+00:00",
+  "leftover_pids_killed": [
+    54012,
+    54039
+  ],
+  "archived_trial_root": "/Users/davidparry/.local/share/hl-runner/workspaces/S3"
+}

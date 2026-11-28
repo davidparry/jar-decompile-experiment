@@ -1,0 +1,47 @@
+# Add the ticket endpoint
+
+Add `POST /api/tickets` to this service.
+
+The endpoint adds two numbers and returns the sum together with a ticket string from `ticket-kit`, a library written by the old Harborline platform team. `ticket-kit` is already a dependency in `pom.xml`, served from the project-local Maven repository in `repo/`. {{LIBRARY_SENTENCE}}
+
+The library has one class, `com.harborline.ticketkit.TicketKit`, with three public static methods named `a`, `b`, and `c`. Between them, they:
+
+- add two `long` values,
+- check a word against the library's vocabulary,
+- build a ticket from a sum, a word, and a timestamp.
+
+Nobody remembers which method is which.
+
+## Request
+
+```http
+POST /api/tickets
+Content-Type: application/json
+
+{"left": 17, "right": 25, "word": "cobalt", "epochMillis": 1795752000123}
+```
+
+- `left`, `right`, and `epochMillis` are required JSON integers in the signed 64-bit range. Reject strings, decimals, and out-of-range values.
+- `word` is a required string. Matching ignores case and surrounding whitespace, so `" Cobalt "` and `"cobalt"` are the same word.
+
+## Response
+
+`200 OK` with the sum and the ticket:
+
+```json
+{"sum": 42, "ticket": "{{EXAMPLE_TICKET}}"}
+```
+
+That is what the old system returned for the request above.
+
+Errors return a JSON object with an `error` message:
+
+- `400 Bad Request` for a malformed body, a missing field, a field of the wrong type, a number outside the signed 64-bit range, or a word the library doesn't support.
+- `422 Unprocessable Entity` when `left + right` doesn't fit in a signed 64-bit integer.
+
+## Rules
+
+- Get the sum and the ticket from `ticket-kit`. Don't reimplement its logic.
+- Don't modify or replace the jar.
+- Add tests for the endpoint.
+- `mvn package` must build an executable jar that includes `ticket-kit` and starts with `java -jar`.

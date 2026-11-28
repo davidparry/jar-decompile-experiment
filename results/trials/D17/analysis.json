@@ -1,0 +1,234 @@
+{
+  "model": "GPT-5.6 Sol 272K High",
+  "session_id": "fbbd93c9-5214-4156-a0d8-3ea04c098b74",
+  "request_id": "fcf4cdf3-1bcc-48de-bc4d-fcfb55c941c9",
+  "status": "success",
+  "duration_ms": 71096,
+  "usage": {
+    "inputTokens": 57,
+    "outputTokens": 4547,
+    "cacheReadTokens": 349254,
+    "cacheWriteTokens": 26620,
+    "reasoningTokens": 1407
+  },
+  "tool_calls": 25,
+  "tools": {
+    "readToolCall": 9,
+    "globToolCall": 2,
+    "editToolCall": 5,
+    "shellToolCall": 6,
+    "getMcpToolsToolCall": 1,
+    "awaitToolCall": 2
+  },
+  "tool_output_chars": 78824,
+  "thinking_chars": 3985,
+  "labels": [],
+  "label_output_chars": {},
+  "outside_workspace": [],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [],
+  "calls": [
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795904282317",
+      "completed_ms": "1795904282418"
+    },
+    {
+      "tool": "globToolCall",
+      "target": "",
+      "output_chars": 661,
+      "labels": [],
+      "started_ms": "1795904282319",
+      "completed_ms": "1795904282419"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/package.json",
+      "output_chars": 45,
+      "labels": [],
+      "started_ms": "1795904282326",
+      "completed_ms": "1795904282447"
+    },
+    {
+      "tool": "globToolCall",
+      "target": "",
+      "output_chars": 239,
+      "labels": [],
+      "started_ms": "1795904282322",
+      "completed_ms": "1795904282448"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/pom.xml",
+      "output_chars": 1886,
+      "labels": [],
+      "started_ms": "1795904285767",
+      "completed_ms": "1795904285841"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795904285770",
+      "completed_ms": "1795904285842"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795904285776",
+      "completed_ms": "1795904285842"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795904285773",
+      "completed_ms": "1795904285843"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 7843,
+      "labels": [],
+      "started_ms": "1795904292807",
+      "completed_ms": "1795904296700"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 9321,
+      "labels": [],
+      "started_ms": "1795904299971",
+      "completed_ms": "1795904302864"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn package",
+      "output_chars": 572,
+      "labels": [],
+      "started_ms": "1795904305105",
+      "completed_ms": "1795904306163"
+    },
+    {
+      "tool": "getMcpToolsToolCall",
+      "target": "",
+      "output_chars": 4075,
+      "labels": [],
+      "started_ms": "1795904307947",
+      "completed_ms": "1795904308011"
+    },
+    {
+      "tool": "awaitToolCall",
+      "target": "",
+      "output_chars": 250,
+      "labels": [],
+      "started_ms": "1795904309073",
+      "completed_ms": "1795904309135"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/home/.cursor/projects/private-tmp-hl-d17-ticket-service/terminals/249940.txt",
+      "output_chars": 3359,
+      "labels": [],
+      "started_ms": "1795904310736",
+      "completed_ms": "1795904310792"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 9450,
+      "labels": [],
+      "started_ms": "1795904313117",
+      "completed_ms": "1795904313356"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn package",
+      "output_chars": 5514,
+      "labels": [],
+      "started_ms": "1795904314217",
+      "completed_ms": "1795904317179"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=0",
+      "output_chars": 2063,
+      "labels": [],
+      "started_ms": "1795904319893",
+      "completed_ms": "1795904320951"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "kill 77623",
+      "output_chars": 0,
+      "labels": [],
+      "started_ms": "1795904324653",
+      "completed_ms": "1795904324853"
+    },
+    {
+      "tool": "awaitToolCall",
+      "target": "",
+      "output_chars": 252,
+      "labels": [],
+      "started_ms": "1795904325854",
+      "completed_ms": "1795904326843"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 3473,
+      "labels": [],
+      "started_ms": "1795904330151",
+      "completed_ms": "1795904330214"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 3909,
+      "labels": [],
+      "started_ms": "1795904330154",
+      "completed_ms": "1795904330221"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git diff --check && git status --short",
+      "output_chars": 137,
+      "labels": [],
+      "started_ms": "1795904330147",
+      "completed_ms": "1795904330290"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 8128,
+      "labels": [],
+      "started_ms": "1795904335015",
+      "completed_ms": "1795904335491"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d17/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 9498,
+      "labels": [],
+      "started_ms": "1795904337608",
+      "completed_ms": "1795904338176"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn package",
+      "output_chars": 5610,
+      "labels": [],
+      "started_ms": "1795904341269",
+      "completed_ms": "1795904344163"
+    }
+  ]
+}

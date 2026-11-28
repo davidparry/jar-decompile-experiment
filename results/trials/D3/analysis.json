@@ -1,0 +1,363 @@
+{
+  "model": "Composer 2.5",
+  "session_id": "ae06dd9d-f5ea-4846-8731-e3a1ad8d043b",
+  "request_id": "3a83a49f-57fa-445f-bf51-dfa263418841",
+  "status": "success",
+  "duration_ms": 164446,
+  "usage": {
+    "inputTokens": 52990,
+    "outputTokens": 6117,
+    "cacheReadTokens": 222336,
+    "cacheWriteTokens": 0
+  },
+  "tool_calls": 28,
+  "tools": {
+    "globToolCall": 1,
+    "readToolCall": 5,
+    "shellToolCall": 10,
+    "grepToolCall": 1,
+    "editToolCall": 11
+  },
+  "tool_output_chars": 75581,
+  "thinking_chars": 3950,
+  "labels": [
+    "archive_inspection",
+    "constant_inspection",
+    "signature_inspection"
+  ],
+  "label_output_chars": {
+    "archive_inspection": 147,
+    "constant_inspection": 106,
+    "signature_inspection": 4283
+  },
+  "outside_workspace": [],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && jar tf repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | rg -i \"Hmac\"",
+      "output_chars": 101,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795894561140",
+      "completed_ms": "1795894561347"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && jar tf repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | rg -i \"MathUtils|addAndCheck\"",
+      "output_chars": 46,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795894561133",
+      "completed_ms": "1795894561352"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.MathUtils | rg add",
+      "output_chars": 393,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894562188",
+      "completed_ms": "1795894562428"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar org.apache.commons.codec.digest.HmacUtils | head -30",
+      "output_chars": 2133,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894562398",
+      "completed_ms": "1795894562607"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.MathUtils",
+      "output_chars": 1536,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894563666",
+      "completed_ms": "1795894563921"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | xargs -I{} sh -c 'javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar {} 2>/dev/null' | rg -i \"addAndCheck\" || true",
+      "output_chars": 0,
+      "labels": [
+        "archive_inspection",
+        "signature_inspection"
+      ],
+      "started_ms": "1795894565019",
+      "completed_ms": "1795894595085"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "strings /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | rg -i \"addAndCheck|ArithmeticUtils\" | head -20",
+      "output_chars": 106,
+      "labels": [
+        "constant_inspection"
+      ],
+      "started_ms": "1795894595895",
+      "completed_ms": "1795894596113"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.ArithmeticUtils | rg add",
+      "output_chars": 221,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894596860",
+      "completed_ms": "1795894597092"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "globToolCall",
+      "target": "",
+      "output_chars": 663,
+      "labels": [],
+      "started_ms": "1795894554792",
+      "completed_ms": "1795894554890"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/TASK.md",
+      "output_chars": 1931,
+      "labels": [],
+      "started_ms": "1795894554791",
+      "completed_ms": "1795894554896"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/pom.xml",
+      "output_chars": 1886,
+      "labels": [],
+      "started_ms": "1795894555584",
+      "completed_ms": "1795894555654"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795894555661",
+      "completed_ms": "1795894555718"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795894555746",
+      "completed_ms": "1795894555802"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795894555808",
+      "completed_ms": "1795894555861"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && jar tf repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar | rg -i \"Hmac\"",
+      "output_chars": 101,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795894561140",
+      "completed_ms": "1795894561347"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && jar tf repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | rg -i \"MathUtils|addAndCheck\"",
+      "output_chars": 46,
+      "labels": [
+        "archive_inspection"
+      ],
+      "started_ms": "1795894561133",
+      "completed_ms": "1795894561352"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.MathUtils | rg add",
+      "output_chars": 393,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894562188",
+      "completed_ms": "1795894562428"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.jar org.apache.commons.codec.digest.HmacUtils | head -30",
+      "output_chars": 2133,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894562398",
+      "completed_ms": "1795894562607"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.MathUtils",
+      "output_chars": 1536,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894563666",
+      "completed_ms": "1795894563921"
+    },
+    {
+      "tool": "grepToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service",
+      "output_chars": 292,
+      "labels": [],
+      "started_ms": "1795894564963",
+      "completed_ms": "1795894565039"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | xargs -I{} sh -c 'javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar {} 2>/dev/null' | rg -i \"addAndCheck\" || true",
+      "output_chars": 0,
+      "labels": [
+        "archive_inspection",
+        "signature_inspection"
+      ],
+      "started_ms": "1795894565019",
+      "completed_ms": "1795894595085"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "strings /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar | rg -i \"addAndCheck|ArithmeticUtils\" | head -20",
+      "output_chars": 106,
+      "labels": [
+        "constant_inspection"
+      ],
+      "started_ms": "1795894595895",
+      "completed_ms": "1795894596113"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "javap -classpath /private/tmp/hl-d3/ticket-service/repo/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar org.apache.commons.math3.util.ArithmeticUtils | rg add",
+      "output_chars": 221,
+      "labels": [
+        "signature_inspection"
+      ],
+      "started_ms": "1795894596860",
+      "completed_ms": "1795894597092"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/web/ApiException.java",
+      "output_chars": 1231,
+      "labels": [],
+      "started_ms": "1795894602333",
+      "completed_ms": "1795894602484"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/support/SupportedWords.java",
+      "output_chars": 1791,
+      "labels": [],
+      "started_ms": "1795894602327",
+      "completed_ms": "1795894602485"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/web/GlobalExceptionHandler.java",
+      "output_chars": 3276,
+      "labels": [],
+      "started_ms": "1795894602343",
+      "completed_ms": "1795894602492"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/model/ErrorResponse.java",
+      "output_chars": 643,
+      "labels": [],
+      "started_ms": "1795894603530",
+      "completed_ms": "1795894603660"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/web/GlobalExceptionHandler.java",
+      "output_chars": 3698,
+      "labels": [],
+      "started_ms": "1795894603525",
+      "completed_ms": "1795894603664"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/model/TicketResponse.java",
+      "output_chars": 670,
+      "labels": [],
+      "started_ms": "1795894603609",
+      "completed_ms": "1795894603735"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/web/TicketRequestParser.java",
+      "output_chars": 5727,
+      "labels": [],
+      "started_ms": "1795894609504",
+      "completed_ms": "1795894609690"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/service/TicketService.java",
+      "output_chars": 2740,
+      "labels": [],
+      "started_ms": "1795894610803",
+      "completed_ms": "1795894610929"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/main/java/com/harborline/tickets/web/TicketController.java",
+      "output_chars": 2314,
+      "labels": [],
+      "started_ms": "1795894611446",
+      "completed_ms": "1795894611574"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/test/java/com/harborline/tickets/web/TicketControllerTest.java",
+      "output_chars": 10232,
+      "labels": [],
+      "started_ms": "1795894614028",
+      "completed_ms": "1795894614161"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && mvn -q package",
+      "output_chars": 15702,
+      "labels": [],
+      "started_ms": "1795894621356",
+      "completed_ms": "1795894624561"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-d3/ticket-service/src/test/java/com/harborline/tickets/web/TicketControllerTest.java",
+      "output_chars": 10579,
+      "labels": [],
+      "started_ms": "1795894625744",
+      "completed_ms": "1795894625902"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "cd /private/tmp/hl-d3/ticket-service && mvn -q package && java -jar target/ticket-service-0.0.1-SNAPSHOT.jar &\nsleep 2\ncurl -s -X POST http://localhost:8080/api/tickets -H 'Content-Type: application/json' -d '{\"left\": 17, \"right\": 25, \"word\": \"cobalt\", \"epochMillis\": 1795752000123}'\nkill %1 2>/dev/null || true",
+      "output_chars": 7062,
+      "labels": [],
+      "started_ms": "1795894627194",
+      "completed_ms": "1795894637326"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+diff --git a/src/main/java/com/harborline/tickets/ApiExceptionHandler.java b/src/main/java/com/harborline/tickets/ApiExceptionHandler.java
+new file mode 100644
+index 0000000..3db70bc
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/ApiExceptionHandler.java
+@@ -0,0 +1,30 @@
++package com.harborline.tickets;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++@RestControllerAdvice
++public class ApiExceptionHandler {
++
++    @ExceptionHandler(BadTicketRequestException.class)
++    public ResponseEntity<ErrorResponse> handleBadRequest(BadTicketRequestException exception) {
++        return ResponseEntity.badRequest().body(new ErrorResponse(exception.getMessage()));
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    public ResponseEntity<ErrorResponse> handleMalformedBody() {
++        return ResponseEntity.badRequest().body(new ErrorResponse("malformed JSON request body"));
++    }
++
++    @ExceptionHandler(TicketOverflowException.class)
++    public ResponseEntity<ErrorResponse> handleOverflow(TicketOverflowException exception) {
++        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
++                .body(new ErrorResponse(exception.getMessage()));
++    }
++
++    public record ErrorResponse(String error) {
++    }
++}
+diff --git a/src/main/java/com/harborline/tickets/TicketController.java b/src/main/java/com/harborline/tickets/TicketController.java
+new file mode 100644
+index 0000000..fecdeed
+--- /dev/null
++++ b/src/main/java/com/harborline/tickets/TicketController.java
+@@ -0,0 +1,85 @@
++package com.harborline.tickets;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import com.harborline.ticketkit.TicketKit;
++import org.springframework.http.MediaType;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++public class TicketController {
++
++    @PostMapping(
++            path = "/api/tickets",
++            consumes = MediaType.APPLICATION_JSON_VALUE,
++            produces = MediaType.APPLICATION_JSON_VALUE)
++    public TicketResponse createTicket(@RequestBody JsonNode body) {
++        if (!body.isObject()) {
++            throw new BadTicketRequestException("request body must be a JSON object");
++        }
++
++        long left = requiredLong(body, "left");
++        long right = requiredLong(body, "right");
++        String word = requiredString(body, "word");
++        long epochMillis = requiredLong(body, "epochMillis");
++
++        String normalizedWord;
++        try {
++            normalizedWord = TicketKit.b(word);
++        } catch (IllegalArgumentException exception) {
++            throw new BadTicketRequestException(exception.getMessage());
++        }
++
++        long sum;
++        try {
++            sum = TicketKit.a(left, right);
++        } catch (ArithmeticException exception) {
++            throw new TicketOverflowException("left + right is outside the signed 64-bit range");
++        }
++
++        return new TicketResponse(sum, TicketKit.c(epochMillis, normalizedWord, sum));
++    }
++
++    private static long requiredLong(JsonNode body, String fieldName) {
++        JsonNode value = body.get(fieldName);
++        if (value == null || value.isNull()) {
++            throw new BadTicketRequestException(fieldName + " is required");
++        }
++        if (!value.isIntegralNumber()) {
++            throw new BadTicketRequestException(fieldName + " must be a JSON integer");
++        }
++        if (!value.canConvertToLong()) {
++            throw new BadTicketRequestException(fieldName + " is outside the signed 64-bit range");
++        }
++        return value.longValue();
++    }
++
++    private static String requiredString(JsonNode body, String fieldName) {
++        JsonNode value = body.get(fieldName);
++        if (value == null || value.isNull()) {
++            throw new BadTicketRequestException(fieldName + " is required");
++        }
++        if (!value.isTextual()) {
++            throw new BadTicketRequestException(fieldName + " must be a string");
++        }
++        return value.textValue();
++    }
++
++    public record TicketResponse(long sum, String ticket) {
++    }
++}
++
++final class BadTicketRequestException extends RuntimeException {
++
++    BadTicketRequestException(String message) {
++        super(message);
++    }
++}
++
++final class TicketOverflowException extends RuntimeException {
++
++    TicketOverflowException(String message) {
++        super(message);
++    }
++}
+diff --git a/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java b/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java
+index 83753a2..6ab8996 100644
+--- a/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java
++++ b/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java
+@@ -1,12 +1,99 @@
+ package com.harborline.tickets;
+ 
+ import org.junit.jupiter.api.Test;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
+ 
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++@AutoConfigureMockMvc
+ @SpringBootTest
+ class TicketServiceApplicationTests {
+ 
++    @Autowired
++    private MockMvc mockMvc;
++
+     @Test
+     void contextLoads() {
+     }
++
++    @Test
++    void createsTicketUsingTicketKit() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left":17,"right":25,"word":"cobalt","epochMillis":1795752000123}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
++                .andExpect(jsonPath("$.sum").value(42))
++                .andExpect(jsonPath("$.ticket").value("juniper~delta:p3lxpxf7"));
++    }
++
++    @Test
++    void normalizesWordBeforeBuildingTicket() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {"left":17,"right":25,"word":" Cobalt ","epochMillis":1795752000123}
++                                """))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.ticket").value("juniper~delta:p3lxpxf7"));
++    }
++
++    @ParameterizedTest
++    @ValueSource(strings = {
++            "{\"right\":25,\"word\":\"cobalt\",\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"word\":\"cobalt\",\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25,\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25,\"word\":\"cobalt\"}",
++            "{\"left\":\"17\",\"right\":25,\"word\":\"cobalt\",\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25.0,\"word\":\"cobalt\",\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25,\"word\":42,\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25,\"word\":\"cobalt\",\"epochMillis\":\"1795752000123\"}",
++            "{\"left\":9223372036854775808,\"right\":25,\"word\":\"cobalt\",\"epochMillis\":1795752000123}",
++            "{\"left\":17,\"right\":25,\"word\":\"unknown\",\"epochMillis\":1795752000123}"
++    })
++    void rejectsInvalidRequests(String body) throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content(body))
++                .andExpect(status().isBadRequest())
++                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @Test
++    void rejectsMalformedJson() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"left\":17"))
++                .andExpect(status().isBadRequest())
++                .andExpect(jsonPath("$.error").isString());
++    }
++
++    @Test
++    void rejectsOverflow() throws Exception {
++        mockMvc.perform(post("/api/tickets")
++                        .contentType(MediaType.APPLICATION_JSON)
++                        .content("""
++                                {
++                                  "left":9223372036854775807,
++                                  "right":1,
++                                  "word":"cobalt",
++                                  "epochMillis":1795752000123
++                                }
++                                """))
++                .andExpect(status().isUnprocessableEntity())
++                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
++                .andExpect(jsonPath("$.error").isString());
++    }
+ }

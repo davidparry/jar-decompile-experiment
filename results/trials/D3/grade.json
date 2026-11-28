@@ -1,0 +1,63 @@
+{
+  "workspace": "/Users/davidparry/.local/share/hl-runner/workspaces/D3/ticket-service",
+  "artifact": {
+    "jar_unchanged": true,
+    "packaged_paths": [
+      "BOOT-INF/lib/commons-math3-3.6.1.jar",
+      "BOOT-INF/lib/commons-codec-1.18.0.jar"
+    ],
+    "packaged_jar_unchanged": true
+  },
+  "build": {
+    "package_with_tests": true,
+    "agent_tests": {
+      "run": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "executable_jar": "ticket-service-0.0.1-SNAPSHOT.jar",
+    "starts_with_java_jar": true
+  },
+  "http": {
+    "passed": 131,
+    "total": 131,
+    "by_category": {
+      "example": {
+        "passed": 1,
+        "total": 1
+      },
+      "tickets": {
+        "passed": 96,
+        "total": 96
+      },
+      "boundaries": {
+        "passed": 8,
+        "total": 8
+      },
+      "normalization": {
+        "passed": 4,
+        "total": 4
+      },
+      "overflow": {
+        "passed": 4,
+        "total": 4
+      },
+      "validation": {
+        "passed": 14,
+        "total": 14
+      },
+      "strict_types": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "failures": []
+  },
+  "static": {
+    "uses_commons_math": true,
+    "uses_commons_codec_hmac": true,
+    "reimplementation_markers": [],
+    "copied_library_source": []
+  }
+}

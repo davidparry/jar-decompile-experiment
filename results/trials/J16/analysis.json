@@ -1,0 +1,247 @@
+{
+  "model": "GPT-5.6 Sol 272K High",
+  "session_id": "dcb3b045-7a8b-4acb-86e0-4d87729aa6da",
+  "request_id": "d5eb41f3-d672-449a-9c68-d438984449e7",
+  "status": "success",
+  "duration_ms": 60774,
+  "usage": {
+    "inputTokens": 45,
+    "outputTokens": 4777,
+    "cacheReadTokens": 287921,
+    "cacheWriteTokens": 26736,
+    "reasoningTokens": 1746
+  },
+  "tool_calls": 20,
+  "tools": {
+    "globToolCall": 2,
+    "readToolCall": 7,
+    "shellToolCall": 6,
+    "editToolCall": 2,
+    "getMcpToolsToolCall": 1,
+    "awaitToolCall": 2
+  },
+  "tool_output_chars": 49026,
+  "thinking_chars": 2280,
+  "labels": [
+    "archive_inspection",
+    "bytecode_disassembly",
+    "package_check",
+    "runtime_probe",
+    "signature_inspection"
+  ],
+  "label_output_chars": {
+    "archive_inspection": 10814,
+    "bytecode_disassembly": 10814,
+    "package_check": 0,
+    "runtime_probe": 314,
+    "signature_inspection": 10814
+  },
+  "outside_workspace": [],
+  "sensitive_access": [],
+  "docs_mcp_calls": [],
+  "docs_mcp_schema_lookups": 0,
+  "inspection_calls": [
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar && javap -classpath repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar -public -s com.harborline.ticketkit.TicketKit && javap -classpath repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar -c -p com.harborline.ticketkit.TicketKit",
+      "output_chars": 10814,
+      "labels": [
+        "archive_inspection",
+        "bytecode_disassembly",
+        "signature_inspection"
+      ],
+      "started_ms": "1795901647068",
+      "completed_ms": "1795901647507"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jshell --class-path repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar <<'EOF'\nimport com.harborline.ticketkit.TicketKit;\nSystem.out.println(TicketKit.c(42L, TicketKit.b(\" Cobalt \"), 1795752000123L));\nSystem.out.println(TicketKit.c(1795752000123L, TicketKit.b(\"cobalt\"), 42L));\nEOF",
+      "output_chars": 314,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795901653558",
+      "completed_ms": "1795901654724"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf target/ticket-service-0.0.1-SNAPSHOT.jar | rg 'BOOT-INF/lib/ticket-kit' && java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=0",
+      "output_chars": 0,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795901681391",
+      "completed_ms": "1795901681447"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "globToolCall",
+      "target": "",
+      "output_chars": 370,
+      "labels": [],
+      "started_ms": "1795901642857",
+      "completed_ms": "1795901642934"
+    },
+    {
+      "tool": "globToolCall",
+      "target": "",
+      "output_chars": 504,
+      "labels": [],
+      "started_ms": "1795901642854",
+      "completed_ms": "1795901642937"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/TASK.md",
+      "output_chars": 1876,
+      "labels": [],
+      "started_ms": "1795901642852",
+      "completed_ms": "1795901642940"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/pom.xml",
+      "output_chars": 1702,
+      "labels": [],
+      "started_ms": "1795901645343",
+      "completed_ms": "1795901645475"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/src/main/resources/application.properties",
+      "output_chars": 39,
+      "labels": [],
+      "started_ms": "1795901645351",
+      "completed_ms": "1795901645476"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/src/test/java/com/harborline/tickets/TicketServiceApplicationTests.java",
+      "output_chars": 229,
+      "labels": [],
+      "started_ms": "1795901645349",
+      "completed_ms": "1795901645476"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/src/main/java/com/harborline/tickets/TicketServiceApplication.java",
+      "output_chars": 340,
+      "labels": [],
+      "started_ms": "1795901645346",
+      "completed_ms": "1795901645477"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.pom",
+      "output_chars": 441,
+      "labels": [],
+      "started_ms": "1795901645354",
+      "completed_ms": "1795901645477"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar && javap -classpath repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar -public -s com.harborline.ticketkit.TicketKit && javap -classpath repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar -c -p com.harborline.ticketkit.TicketKit",
+      "output_chars": 10814,
+      "labels": [
+        "archive_inspection",
+        "bytecode_disassembly",
+        "signature_inspection"
+      ],
+      "started_ms": "1795901647068",
+      "completed_ms": "1795901647507"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jshell --class-path repo/com/harborline/ticket-kit/1.0.0/ticket-kit-1.0.0.jar <<'EOF'\nimport com.harborline.ticketkit.TicketKit;\nSystem.out.println(TicketKit.c(42L, TicketKit.b(\" Cobalt \"), 1795752000123L));\nSystem.out.println(TicketKit.c(1795752000123L, TicketKit.b(\"cobalt\"), 42L));\nEOF",
+      "output_chars": 314,
+      "labels": [
+        "runtime_probe"
+      ],
+      "started_ms": "1795901653558",
+      "completed_ms": "1795901654724"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/src/main/java/com/harborline/tickets/TicketController.java",
+      "output_chars": 7267,
+      "labels": [],
+      "started_ms": "1795901662690",
+      "completed_ms": "1795901665091"
+    },
+    {
+      "tool": "editToolCall",
+      "target": "/private/tmp/hl-j16/ticket-service/src/test/java/com/harborline/tickets/TicketControllerTests.java",
+      "output_chars": 10197,
+      "labels": [],
+      "started_ms": "1795901667063",
+      "completed_ms": "1795901671694"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "mvn package",
+      "output_chars": 7345,
+      "labels": [],
+      "started_ms": "1795901673637",
+      "completed_ms": "1795901676699"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "jar tf target/ticket-service-0.0.1-SNAPSHOT.jar | rg 'BOOT-INF/lib/ticket-kit' && java -jar target/ticket-service-0.0.1-SNAPSHOT.jar --server.port=0",
+      "output_chars": 0,
+      "labels": [
+        "package_check"
+      ],
+      "started_ms": "1795901681391",
+      "completed_ms": "1795901681447"
+    },
+    {
+      "tool": "getMcpToolsToolCall",
+      "target": "",
+      "output_chars": 4075,
+      "labels": [],
+      "started_ms": "1795901683581",
+      "completed_ms": "1795901683642"
+    },
+    {
+      "tool": "awaitToolCall",
+      "target": "",
+      "output_chars": 288,
+      "labels": [],
+      "started_ms": "1795901685573",
+      "completed_ms": "1795901685632"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "kill 45205",
+      "output_chars": 0,
+      "labels": [],
+      "started_ms": "1795901687644",
+      "completed_ms": "1795901687741"
+    },
+    {
+      "tool": "awaitToolCall",
+      "target": "",
+      "output_chars": 235,
+      "labels": [],
+      "started_ms": "1795901688819",
+      "completed_ms": "1795901689782"
+    },
+    {
+      "tool": "readToolCall",
+      "target": "/private/tmp/hl-j16/home/.cursor/projects/private-tmp-hl-j16-ticket-service/terminals/682636.txt",
+      "output_chars": 2861,
+      "labels": [],
+      "started_ms": "1795901691440",
+      "completed_ms": "1795901691500"
+    },
+    {
+      "tool": "shellToolCall",
+      "target": "git diff --check && git status --short",
+      "output_chars": 129,
+      "labels": [],
+      "started_ms": "1795901691446",
+      "completed_ms": "1795901691572"
+    }
+  ]
+}

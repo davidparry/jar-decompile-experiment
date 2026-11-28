@@ -1,0 +1,50 @@
+[
+  {
+    "trial": "J7",
+    "condition": "jar-only",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/J7",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J7"
+  },
+  {
+    "trial": "S7",
+    "condition": "source",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S7",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S7"
+  },
+  {
+    "trial": "J8",
+    "condition": "jar-only",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/J8",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J8"
+  },
+  {
+    "trial": "S8",
+    "condition": "source",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S8",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S8"
+  },
+  {
+    "trial": "J9",
+    "condition": "jar-only",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/jar-only/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/J9",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/J9"
+  },
+  {
+    "trial": "S9",
+    "condition": "source",
+    "model": "gpt-5.6-sol-high",
+    "template": "/Users/davidparry/.local/share/hl-runner/templates/source/ticket-service",
+    "out": "/Users/davidparry/.local/share/hl-runner/runs/S9",
+    "archive": "/Users/davidparry/.local/share/hl-runner/workspaces/S9"
+  }
+]
